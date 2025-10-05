@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://kmo18wbii3tb"]
+
+[ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
+[ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
+[ext_resource type="Script" path="res://Controllables/player.gd" id="2_5vsse"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
+
+[node name="GameScene" type="Node"]
+script = ExtResource("1_xtyid")
+
+[node name="Player" parent="." instance=ExtResource("1_7t0pi")]
+position = Vector2(632, 368)
+scale = Vector2(0.705, 0.705)
+script = ExtResource("2_5vsse")
+
+[node name="MovementJ" parent="." instance=ExtResource("4_ks8rp")]
+offset_top = -257.0
+offset_bottom = 43.0
+scale = Vector2(0.85, 0.85)

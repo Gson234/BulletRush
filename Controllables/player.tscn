@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://yscke16ebv4o"]
+
+[ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="1_bdj6r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffla1"]
+
+[node name="Player" type="CharacterBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_bdj6r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(5.905, 5.905)
+shape = SubResource("RectangleShape2D_ffla1")
+
+[node name="ShootPos" type="Marker2D" parent="."]
+position = Vector2(92.145, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="ShootPos"]
+polygon = PackedVector2Array(-19.145, -21, 15.855, 0, -19.145, 18)
