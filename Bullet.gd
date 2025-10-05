@@ -4,3 +4,8 @@ const speed = 15
 
 func _physics_process(_delta):
 	global_position += direction * speed   #moves in that specific direction it was fired from
+
+
+
+func _on_despawn_timeout():
+	queue_free()

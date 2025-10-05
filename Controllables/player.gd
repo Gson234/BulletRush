@@ -24,8 +24,6 @@ func _physics_process(delta):
 
 
 	#Shooting bullets
-	var BulletDirection = Input.get_vector("shoot_left","shoot_right","shoot_up","shoot_down") #gets bullet direction from joystick
-	
 	if Direction != Vector2.ZERO and Input.is_action_pressed("shoot") and can_shoot:
 		var Bullet = BulletScene.instantiate() #intances bullet
 		Bullet.global_position = shoot_pos.global_position # set position to marker 2d
@@ -35,7 +33,6 @@ func _physics_process(delta):
 		shoot_timer.start()
 		
 	move_and_slide()
-
-
+#Shoot bullet timer
 func _on_shoot_timer_timeout():
 	can_shoot = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://kmo18wbii3tb"]
+[gd_scene load_steps=8 format=3 uid="uid://kmo18wbii3tb"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -6,22 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
 [ext_resource type="Texture2D" uid="uid://56scyqcf1c4w" path="res://Art Assets/gun.png" id="5_0qeqc"]
 [ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
+[ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
 
-[node name="Player" parent="." instance=ExtResource("1_7t0pi")]
-position = Vector2(632, 368)
-scale = Vector2(0.705, 0.705)
-script = ExtResource("2_5vsse")
-
-[node name="ShootTimer" type="Timer" parent="Player"]
-wait_time = 0.11
-one_shot = true
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="MovementJ" parent="CanvasLayer" instance=ExtResource("4_ks8rp")]
+texture_filter = 1
 offset_top = -242.0
 offset_bottom = 58.0
 scale = Vector2(0.81, 0.81)
@@ -61,4 +54,23 @@ scale = Vector2(0.18, 0.18)
 texture_normal = ExtResource("5_0qeqc")
 action = "shoot"
 
+[node name="Player" parent="." instance=ExtResource("1_7t0pi")]
+texture_filter = 1
+position = Vector2(632, 368)
+scale = Vector2(0.6, 0.6)
+script = ExtResource("2_5vsse")
+
+[node name="ShootTimer" type="Timer" parent="Player"]
+wait_time = 0.11
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("7_sq2xq")
+
+[node name="Timer" type="Timer" parent="EnemySpawner"]
+autostart = true
+
 [connection signal="timeout" from="Player/ShootTimer" to="Player" method="_on_shoot_timer_timeout"]
+[connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]

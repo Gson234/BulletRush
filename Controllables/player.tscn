@@ -5,6 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ffla1"]
 
 [node name="Player" type="CharacterBody2D"]
+position = Vector2(364, 292)
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
