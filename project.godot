@@ -38,6 +38,10 @@ shoot_down={
 "deadzone": 0.5,
 "events": []
 }
+shoot={
+"deadzone": 0.5,
+"events": []
+}
 
 [input_devices]
 

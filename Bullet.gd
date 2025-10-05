@@ -1,6 +1,6 @@
 extends CharacterBody2D
-var direction = Vector2()
+var direction = Vector2()  # takes direction from the joystick in player scene
 const speed = 15
 
 func _physics_process(_delta):
-	global_position += direction * speed
+	global_position += direction * speed   #moves in that specific direction it was fired from

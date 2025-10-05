@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://kmo18wbii3tb"]
+[gd_scene load_steps=6 format=3 uid="uid://kmo18wbii3tb"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
 [ext_resource type="Script" path="res://Controllables/player.gd" id="2_5vsse"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
+[ext_resource type="Texture2D" uid="uid://56scyqcf1c4w" path="res://Art Assets/gun.png" id="5_0qeqc"]
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
@@ -13,7 +14,26 @@ position = Vector2(632, 368)
 scale = Vector2(0.705, 0.705)
 script = ExtResource("2_5vsse")
 
-[node name="MovementJ" parent="." instance=ExtResource("4_ks8rp")]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MovementJ" parent="CanvasLayer" instance=ExtResource("4_ks8rp")]
 offset_top = -257.0
 offset_bottom = 43.0
 scale = Vector2(0.85, 0.85)
+
+[node name="Container" type="Container" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -229.0
+offset_top = -242.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer/Container"]
+position = Vector2(29, 47)
+scale = Vector2(0.26, 0.26)
+texture_normal = ExtResource("5_0qeqc")
+action = "shoot"
