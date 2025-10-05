@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://kmo18wbii3tb"]
+[gd_scene load_steps=9 format=3 uid="uid://kmo18wbii3tb"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://56scyqcf1c4w" path="res://Art Assets/gun.png" id="5_0qeqc"]
 [ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
+[ext_resource type="Script" path="res://cam.gd" id="7_xvj8t"]
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
@@ -61,10 +62,12 @@ scale = Vector2(0.6, 0.6)
 script = ExtResource("2_5vsse")
 
 [node name="ShootTimer" type="Timer" parent="Player"]
-wait_time = 0.11
+wait_time = 0.2
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1.2, 1.2)
+script = ExtResource("7_xvj8t")
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")
