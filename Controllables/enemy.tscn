@@ -7,7 +7,7 @@
 
 [node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
 texture_filter = 1
-scale = Vector2(1.705, 1.705)
+scale = Vector2(0.76, 0.76)
 script = ExtResource("1_arb00")
 metadata/_edit_group_ = true
 

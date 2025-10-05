@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://kmo18wbii3tb"]
+[gd_scene load_steps=10 format=3 uid="uid://kmo18wbii3tb"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -7,7 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://56scyqcf1c4w" path="res://Art Assets/gun.png" id="5_0qeqc"]
 [ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
-[ext_resource type="Script" path="res://cam.gd" id="7_xvj8t"]
+[ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="8_acnam"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
+size = Vector2(1233.33, 38.4259)
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
@@ -58,22 +61,69 @@ action = "shoot"
 [node name="Player" parent="." instance=ExtResource("1_7t0pi")]
 texture_filter = 1
 position = Vector2(632, 368)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.4, 0.4)
 script = ExtResource("2_5vsse")
 
 [node name="ShootTimer" type="Timer" parent="Player"]
-wait_time = 0.2
+wait_time = 0.15
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-zoom = Vector2(1.2, 1.2)
-script = ExtResource("7_xvj8t")
+zoom = Vector2(1.5, 1.5)
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")
 
 [node name="Timer" type="Timer" parent="EnemySpawner"]
 autostart = true
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
+position = Vector2(631, 0)
+scale = Vector2(1.08, 1.08)
+shape = SubResource("RectangleShape2D_ycbqt")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
+position = Vector2(631, 719.03)
+scale = Vector2(1.08, 1.08)
+shape = SubResource("RectangleShape2D_ycbqt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
+position = Vector2(1273, 281)
+rotation = 1.5708
+scale = Vector2(1.08, 1.08)
+shape = SubResource("RectangleShape2D_ycbqt")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
+position = Vector2(-3, 376)
+rotation = 1.5708
+scale = Vector2(1.08, 1.08)
+shape = SubResource("RectangleShape2D_ycbqt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/CharacterBody2D"]
+position = Vector2(628.5, -13)
+scale = Vector2(10.9766, 1)
+texture = ExtResource("8_acnam")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Walls/CharacterBody2D"]
+position = Vector2(634, 725)
+scale = Vector2(10.9766, 1)
+texture = ExtResource("8_acnam")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Walls/CharacterBody2D"]
+position = Vector2(1302, 388)
+rotation = 1.57079
+scale = Vector2(10.9766, 1)
+texture = ExtResource("8_acnam")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Walls/CharacterBody2D"]
+position = Vector2(-13, 442)
+rotation = 1.57079
+scale = Vector2(10.9766, 1)
+texture = ExtResource("8_acnam")
 
 [connection signal="timeout" from="Player/ShootTimer" to="Player" method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]
