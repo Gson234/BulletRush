@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://kmo18wbii3tb"]
+[gd_scene load_steps=10 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]

@@ -5,7 +5,7 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oodbl"]
 
-[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+[node name="Enemy" type="CharacterBody2D"]
 texture_filter = 1
 scale = Vector2(0.76, 0.76)
 script = ExtResource("1_arb00")
