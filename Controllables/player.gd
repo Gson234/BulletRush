@@ -6,11 +6,15 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 @onready var shoot_timer = $ShootTimer
 @onready var shoot_pos = $ShootPos  #marker 2d
 @onready var label = $"../CanvasLayer/HealthLabel"
-@onready var dash_time = $DashTIme
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
+
+@onready var can_dash_timer = $CanDashTimer
+@onready var dash_active_timer = $DashActiveTime
+
 
 var can_shoot = true
 var can_dash = true
+var dash_active = false
 
 var Speed = 210
 var DashSpeed = 300
@@ -27,13 +31,10 @@ func _process(delta):
 func _physics_process(delta):
 	#Moving the joystick
 	var Direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
-	velocity = Direction * Speed
-	
 	#Look at the direction am going
 	if Direction.length() > 0:
 		var target_direction = Direction.angle() #instant direction(x,y) to angle
 		rotation = lerp_angle(rotation,target_direction,11 * delta) #rotates it to that angle
-
 	#Shooting bullets
 	if Direction != Vector2.ZERO and Input.is_action_pressed("shoot") and can_shoot:
 		var Bullet = BulletScene.instantiate() #intances bullet
@@ -44,10 +45,16 @@ func _physics_process(delta):
 		shoot_timer.start()
 		
 	#Dash
-	if Input.is_action_pressed("dash") and can_dash:
-		can_dash = true
-		dash_time.start()
+	if Direction!=Vector2.ZERO and Input.is_action_pressed("dash") and can_dash and not dash_active:
+		can_dash = false
+		dash_active = true
+		can_dash_timer.start()
+		dash_active_timer.start()
+		
+	if dash_active:
 		velocity = Direction * DashSpeed
+	else:
+		velocity = Direction * Speed
 	#print(velocity)
 	move_and_slide()
 #Shoot bullet timer
@@ -77,4 +84,7 @@ func _on_area_2d_area_entered(area):
 
 #DashTime
 func _on_dash_t_ime_timeout():
+	dash_active = false
+
+func _on_can_dash_timer_timeout():
 	can_dash = true
