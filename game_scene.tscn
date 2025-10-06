@@ -97,17 +97,21 @@ scale = Vector2(0.18, 0.18)
 texture_normal = ExtResource("5_0qeqc")
 action = "dash"
 
-[node name="Label" type="Label" parent="CanvasLayer"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -31.0
-offset_top = 44.0
-offset_right = 36.0
-offset_bottom = 78.0
-grow_horizontal = 2
+[node name="HealthLabel" type="Label" parent="CanvasLayer"]
+offset_left = 11.05
+offset_top = 134.695
+offset_right = 126.05
+offset_bottom = 198.695
+text = "Health"
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_g7bsi")]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 195.0
+offset_bottom = 110.0
+text = "Score"
 
 [node name="Player" parent="." instance=ExtResource("1_7t0pi")]
 texture_filter = 1

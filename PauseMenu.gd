@@ -1,5 +1,9 @@
 extends Control
 
+func _ready():
+	$AnimationPlayer.play("RESET")
+
+
 func _process(delta):
 	Esc()
 

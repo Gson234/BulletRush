@@ -5,8 +5,9 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 @onready var RootNode = $".."
 @onready var shoot_timer = $ShootTimer
 @onready var shoot_pos = $ShootPos  #marker 2d
-@onready var label = $"../CanvasLayer/Label"
+@onready var label = $"../CanvasLayer/HealthLabel"
 @onready var dash_time = $DashTIme
+@onready var score_label = $"../CanvasLayer/ScoreLabel"
 
 var can_shoot = true
 var can_dash = true
@@ -15,6 +16,7 @@ var Speed = 210
 var DashSpeed = 300
 var health = 5
 var CheckMarkScore : int
+var score : int
 
 #For game changes that dosent require movement
 func _process(delta):
@@ -68,7 +70,9 @@ func _on_area_2d_area_entered(area):
 	if area.is_in_group("CP"):
 		var CheckpointSpawner = $"../CheckPointSpawner"
 		CheckpointSpawner.GeneratedCheckPoints -= 1
+		score += 1
 		print(CheckpointSpawner.GeneratedCheckPoints)
+		score_label.text = "Score: " + str(score)
 		area.queue_free()
 
 #DashTime
