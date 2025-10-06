@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=11 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
 [ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="8_acnam"]
+[ext_resource type="Script" path="res://CheckPointSpawner.gd" id="9_5gvo2"]
 [ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
@@ -161,5 +162,13 @@ position = Vector2(284, 476)
 [node name="Obstacles wals8" parent="Obstacles" instance=ExtResource("9_10whr")]
 position = Vector2(284, 538)
 
+[node name="CheckPointSpawner" type="Node2D" parent="."]
+script = ExtResource("9_5gvo2")
+
+[node name="CPtimer" type="Timer" parent="CheckPointSpawner"]
+wait_time = 5.0
+autostart = true
+
 [connection signal="timeout" from="Player/ShootTimer" to="Player" method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="CheckPointSpawner/CPtimer" to="CheckPointSpawner" method="_on_timer_timeout"]

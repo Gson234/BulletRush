@@ -11,10 +11,12 @@ var can_shoot = true
 
 var Speed = 210
 var health = 5
+var CheckMarkScore : int
 
 #For game changes that dosent require movement
 func _process(delta):
-	Die()  # checks if health is low and declares game over
+	#Die()  # checks if health is low and declares game over
+	pass
 
 # for movements and physics
 func _physics_process(delta):
@@ -52,3 +54,8 @@ func Die():
 	if health == 0:
 		get_tree().paused = true
 		print("game over")
+
+
+func _on_area_2d_area_entered(area):
+	if area.is_in_group("CP"):
+		area.queue_free()
