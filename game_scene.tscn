@@ -32,8 +32,9 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -229.0
+offset_left = -346.37
 offset_top = -242.0
+offset_right = -117.37
 grow_horizontal = 0
 grow_vertical = 0
 
@@ -59,6 +60,42 @@ scale = Vector2(0.18, 0.18)
 texture_normal = ExtResource("5_0qeqc")
 action = "shoot"
 
+[node name="DashButton" type="Control" parent="CanvasLayer"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -229.0
+offset_top = -337.97
+offset_bottom = -95.9697
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/DashButton"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -178.0
+offset_top = -182.0
+offset_right = 3822.0
+offset_bottom = 3818.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("5_enp32")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer/DashButton"]
+position = Vector2(88, 101)
+scale = Vector2(0.18, 0.18)
+texture_normal = ExtResource("5_0qeqc")
+action = "dash"
+
 [node name="Label" type="Label" parent="CanvasLayer"]
 anchors_preset = 5
 anchor_left = 0.5
@@ -75,7 +112,7 @@ position = Vector2(632, 368)
 scale = Vector2(0.3, 0.3)
 
 [node name="ShootTimer" type="Timer" parent="Player"]
-wait_time = 0.15
+wait_time = 0.1
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="Player"]

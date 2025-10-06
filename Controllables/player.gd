@@ -6,10 +6,13 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 @onready var shoot_timer = $ShootTimer
 @onready var shoot_pos = $ShootPos  #marker 2d
 @onready var label = $"../CanvasLayer/Label"
+@onready var dash_time = $DashTIme
 
 var can_shoot = true
+var can_dash = true
 
 var Speed = 210
+var DashSpeed = 300
 var health = 5
 var CheckMarkScore : int
 
@@ -29,7 +32,6 @@ func _physics_process(delta):
 		var target_direction = Direction.angle() #instant direction(x,y) to angle
 		rotation = lerp_angle(rotation,target_direction,11 * delta) #rotates it to that angle
 
-
 	#Shooting bullets
 	if Direction != Vector2.ZERO and Input.is_action_pressed("shoot") and can_shoot:
 		var Bullet = BulletScene.instantiate() #intances bullet
@@ -39,6 +41,12 @@ func _physics_process(delta):
 		can_shoot = false
 		shoot_timer.start()
 		
+	#Dash
+	if Input.is_action_pressed("dash") and can_dash:
+		can_dash = true
+		dash_time.start()
+		velocity = Direction * DashSpeed
+	#print(velocity)
 	move_and_slide()
 #Shoot bullet timer
 func _on_shoot_timer_timeout():
@@ -58,4 +66,11 @@ func Die():
 
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("CP"):
+		var CheckpointSpawner = $"../CheckPointSpawner"
+		CheckpointSpawner.GeneratedCheckPoints -= 1
+		print(CheckpointSpawner.GeneratedCheckPoints)
 		area.queue_free()
+
+#DashTime
+func _on_dash_t_ime_timeout():
+	can_dash = true

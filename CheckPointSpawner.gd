@@ -21,4 +21,3 @@ func _on_timer_timeout():
 				break
 	CheckPoint.global_position = CheckPointPosition
 	add_child(CheckPoint)
-	print(GeneratedCheckPoints)
