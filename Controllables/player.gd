@@ -10,7 +10,7 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 var can_shoot = true
 
 
-var Speed = 260
+var Speed = 210
 
 func _physics_process(delta):
 	#Moving the joystick

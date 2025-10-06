@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=11 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
 [ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="8_acnam"]
+[ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
 size = Vector2(1233.33, 38.4259)
@@ -61,7 +62,7 @@ action = "shoot"
 [node name="Player" parent="." instance=ExtResource("1_7t0pi")]
 texture_filter = 1
 position = Vector2(632, 368)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.3, 0.3)
 script = ExtResource("2_5vsse")
 
 [node name="ShootTimer" type="Timer" parent="Player"]
@@ -69,7 +70,7 @@ wait_time = 0.15
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(2.5, 2.5)
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")
@@ -124,6 +125,33 @@ position = Vector2(-13, 442)
 rotation = 1.57079
 scale = Vector2(10.9766, 1)
 texture = ExtResource("8_acnam")
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Obstacles wals" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(284, 178)
+
+[node name="Obstacles wals2" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(225, 178)
+
+[node name="Obstacles wals3" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(902, 167)
+
+[node name="Obstacles wals4" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(956.5, 552)
+scale = Vector2(1.835, 1.835)
+
+[node name="Obstacles wals5" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(957, 167)
+
+[node name="Obstacles wals6" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(234, 476)
+
+[node name="Obstacles wals7" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(284, 476)
+
+[node name="Obstacles wals8" parent="Obstacles" instance=ExtResource("9_10whr")]
+position = Vector2(284, 538)
 
 [connection signal="timeout" from="Player/ShootTimer" to="Player" method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]
