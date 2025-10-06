@@ -1,8 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=10 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
-[ext_resource type="Script" path="res://Controllables/player.gd" id="2_5vsse"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
 [ext_resource type="Texture2D" uid="uid://56scyqcf1c4w" path="res://Art Assets/gun.png" id="5_0qeqc"]
 [ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
@@ -59,11 +58,20 @@ scale = Vector2(0.18, 0.18)
 texture_normal = ExtResource("5_0qeqc")
 action = "shoot"
 
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 44.0
+offset_right = 36.0
+offset_bottom = 78.0
+grow_horizontal = 2
+
 [node name="Player" parent="." instance=ExtResource("1_7t0pi")]
 texture_filter = 1
 position = Vector2(632, 368)
 scale = Vector2(0.3, 0.3)
-script = ExtResource("2_5vsse")
 
 [node name="ShootTimer" type="Timer" parent="Player"]
 wait_time = 0.15

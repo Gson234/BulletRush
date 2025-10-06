@@ -1,11 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://yscke16ebv4o"]
+[gd_scene load_steps=5 format=3 uid="uid://yscke16ebv4o"]
 
 [ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="1_bdj6r"]
+[ext_resource type="Script" path="res://Controllables/player.gd" id="1_c72k2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ffla1"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ld44c"]
+
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(364, 292)
+script = ExtResource("1_c72k2")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -21,3 +25,11 @@ position = Vector2(92.145, 0)
 
 [node name="Polygon2D" type="Polygon2D" parent="ShootPos"]
 polygon = PackedVector2Array(-19.145, -21, 15.855, 0, -19.145, 18)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(6.92, 6.92)
+shape = SubResource("RectangleShape2D_ld44c")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

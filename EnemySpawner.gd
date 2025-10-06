@@ -12,5 +12,6 @@ func _on_timer_timeout():
 		spawn_position = Vector2( randi_range(0 , 1280), randi_range(0 , 720))
 		if spawn_position.distance_to(player.global_position) > 200:
 			break
+	enemy.speed = randf_range(1.4 , 2)
 	enemy.global_position = spawn_position
 	add_child(enemy)

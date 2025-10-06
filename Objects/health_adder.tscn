@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cv1dsyop5u45a"]
+
+[node name="HealthAdder" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

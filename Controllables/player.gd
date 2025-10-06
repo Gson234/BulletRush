@@ -4,14 +4,19 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 
 @onready var RootNode = $".."
 @onready var shoot_timer = $ShootTimer
-
 @onready var shoot_pos = $ShootPos  #marker 2d
+@onready var label = $"../CanvasLayer/Label"
 
 var can_shoot = true
 
-
 var Speed = 210
+var health = 5
 
+#For game changes that dosent require movement
+func _process(delta):
+	Die()  # checks if health is low and declares game over
+
+# for movements and physics
 func _physics_process(delta):
 	#Moving the joystick
 	var Direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
@@ -36,3 +41,14 @@ func _physics_process(delta):
 #Shoot bullet timer
 func _on_shoot_timer_timeout():
 	can_shoot = true
+
+#detects if enemy has entered
+func _on_area_2d_body_entered(body):
+	if body.is_in_group("enemy"):
+		health -= 1
+		label.text = "Health " + str(health)
+
+func Die():
+	if health == 0:
+		get_tree().paused = true
+		print("game over")
