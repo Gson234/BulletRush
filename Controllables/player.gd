@@ -16,8 +16,8 @@ var can_shoot = true
 var can_dash = true
 var dash_active = false
 
-var Speed = 210
-var DashSpeed = 300
+var Speed = 120
+var DashSpeed = 250
 var health = 5
 var CheckMarkScore : int
 var score : int
