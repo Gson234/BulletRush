@@ -81,6 +81,7 @@ func _on_area_2d_area_entered(area):
 		print(CheckpointSpawner.GeneratedCheckPoints)
 		score_label.text = "Score: " + str(score)
 		area.queue_free()
+		
 	if area.is_in_group("HealthPU"):
 		health += 1
 		$"../HealthSpawner".GeneratedHealth -= 1
