@@ -3,7 +3,7 @@ var BombScene = preload("res://Controllables/bomb_enemy.tscn")
 @onready var player = $"../Player"
 
 
-func _on_timer_timeout():
+func _on_bomb_timer_timeout():
 	var Bombenemy = BombScene.instantiate()
 	var spawn_position = Vector2()
 	
@@ -14,4 +14,3 @@ func _on_timer_timeout():
 	Bombenemy.speed = randf_range(0.8 , 1.3)
 	Bombenemy.global_position = spawn_position
 	add_child(Bombenemy)
-

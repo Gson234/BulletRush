@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhfa6uiijl8cd"]
+
+[ext_resource type="Texture2D" uid="uid://dvuh2savv2wl4" path="res://Art Assets/HealthPowerUp.png" id="1_x4hoo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nme6u"]
+size = Vector2(14, 16)
+
+[node name="HealthPU" type="Area2D" groups=["HealthPU"]]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_nme6u")
+
+[node name="HealthPowerUp" type="Sprite2D" parent="."]
+texture = ExtResource("1_x4hoo")

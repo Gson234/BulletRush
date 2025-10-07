@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=14 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://CheckPointSpawner.gd" id="9_5gvo2"]
 [ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
 [ext_resource type="Script" path="res://Bomb_spawner.gd" id="11_rowmr"]
+[ext_resource type="Script" path="res://HealthSpawner.gd" id="12_450p4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
 size = Vector2(1233.33, 38.4259)
@@ -217,11 +218,19 @@ autostart = true
 [node name="Bomb_spawner" type="Node2D" parent="."]
 script = ExtResource("11_rowmr")
 
-[node name="Timer" type="Timer" parent="Bomb_spawner"]
+[node name="BombTimer" type="Timer" parent="Bomb_spawner"]
 wait_time = 5.0
+autostart = true
+
+[node name="HealthSpawner" type="Node2D" parent="."]
+script = ExtResource("12_450p4")
+
+[node name="HealthTimer" type="Timer" parent="HealthSpawner"]
+wait_time = 4.0
 autostart = true
 
 [connection signal="timeout" from="Player/ShootTimer" to="Player" method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]
 [connection signal="timeout" from="CheckPointSpawner/CPtimer" to="CheckPointSpawner" method="_on_timer_timeout"]
-[connection signal="timeout" from="Bomb_spawner/Timer" to="Bomb_spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Bomb_spawner/BombTimer" to="Bomb_spawner" method="_on_bomb_timer_timeout"]
+[connection signal="timeout" from="HealthSpawner/HealthTimer" to="HealthSpawner" method="_on_health_timer_timeout"]
