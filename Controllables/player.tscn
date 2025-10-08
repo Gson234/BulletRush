@@ -1,36 +1,36 @@
-[gd_scene load_steps=5 format=3 uid="uid://yscke16ebv4o"]
+[gd_scene load_steps=3 format=3 uid="uid://yscke16ebv4o"]
 
-[ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="1_bdj6r"]
 [ext_resource type="Script" path="res://Controllables/player.gd" id="1_c72k2"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffla1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ld44c"]
+[ext_resource type="Texture2D" uid="uid://ijpmqlkyilko" path="res://Art Assets/player.png" id="2_ivh58"]
 
 [node name="Player" type="CharacterBody2D"]
 position = Vector2(364, 292)
+motion_mode = 1
 script = ExtResource("1_c72k2")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_bdj6r")
+texture_filter = 1
+texture = ExtResource("2_ivh58")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(1, 0)
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-10.025, -4.47501)
 scale = Vector2(5.905, 5.905)
-shape = SubResource("RectangleShape2D_ffla1")
+polygon = PackedVector2Array(-7.78578, -9.91109, -7.95512, 11.0881, -7.10838, 11.7655, 11.5199, 1.09653, 11.6892, 0.588486, 11.3505, 0.0804405, -6.43099, -10.0804)
 
 [node name="ShootPos" type="Marker2D" parent="."]
 position = Vector2(92.145, 0)
+scale = Vector2(0.49, 0.49)
 
 [node name="Polygon2D" type="Polygon2D" parent="ShootPos"]
+visible = false
 polygon = PackedVector2Array(-19.145, -21, 15.855, 0, -19.145, 18)
 
 [node name="Area2D" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D"]
 scale = Vector2(6.92, 6.92)
-shape = SubResource("RectangleShape2D_ld44c")
+polygon = PackedVector2Array(-8.52601, -9.39306, -8.52601, 9.68208, -7.65896, 9.82659, 8.95954, 0.433525, 8.95954, -0.144508, 8.52601, -0.722542, -6.79191, -9.53757, -7.94798, -9.68208)
 
 [node name="DashActiveTime" type="Timer" parent="."]
 wait_time = 2.5

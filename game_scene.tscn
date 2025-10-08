@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=16 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -13,12 +13,21 @@
 [ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
 [ext_resource type="Script" path="res://Bomb_spawner.gd" id="11_rowmr"]
 [ext_resource type="Script" path="res://HealthSpawner.gd" id="12_450p4"]
+[ext_resource type="Texture2D" uid="uid://bbsnvjihbphmv" path="res://Art Assets/GameSceneBackground.png" id="14_kftt3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
 size = Vector2(1233.33, 38.4259)
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_kftt3")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

@@ -1,24 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://di5ti1xojksjj"]
+[gd_scene load_steps=3 format=3 uid="uid://di5ti1xojksjj"]
 
 [ext_resource type="Script" path="res://Bullet.gd" id="1_l14w6"]
-[ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="2_ep5ux"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2mc4"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_704tn"]
+[ext_resource type="Texture2D" uid="uid://gwoa3i0u4kkf" path="res://Art Assets/Bullet.png" id="2_qd66v"]
 
 [node name="Bullet" type="CharacterBody2D"]
 position = Vector2(0, 1)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.06, 0.06)
 collision_layer = 2
 script = ExtResource("1_l14w6")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.165, 0.165)
-texture = ExtResource("2_ep5ux")
+texture = ExtResource("2_qd66v")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_r2mc4")
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-33.3333, 8.33333, -30, -1.66667, -16.6667, -6.66667, 6.66667, -8.33333, 36.6667, -11.6667, 80, -16.6667, 103.333, -15, 113.333, -5, 115, -1.66667, 115, 11.6667, 113.333, 15, 110, 20, 101.667, 26.6667, 80, 26.6667, 51.6667, 21.6667, 16.6667, 20, -3.33333, 20, -25, 15, -31.6667, 11.6667)
 
 [node name="Despawn" type="Timer" parent="."]
 wait_time = 1.3
@@ -27,9 +23,8 @@ autostart = true
 
 [node name="Area2D" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-scale = Vector2(1.135, 1.135)
-shape = SubResource("RectangleShape2D_704tn")
+[node name="Colis" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(-31.6667, -1.66667, -16.6667, -8.33333, 78.3333, -18.3333, 103.333, -16.6667, 115, -5, 116.667, -1.66667, 116.667, 11.6667, 111.667, 21.6667, 103.333, 28.3333, 80, 28.3333, 51.6667, 23.3333, -3.33333, 21.6667, -26.6667, 16.6667, -31.6667, 13.3333, -35, 8.33333)
 
 [connection signal="timeout" from="Despawn" to="." method="_on_despawn_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

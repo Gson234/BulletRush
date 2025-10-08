@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var direction = Vector2()  # takes direction from the joystick in player scene
 const speed = 16
-
+@onready var player = get_parent().get_parent().get_node("Player")
 
 
 func _physics_process(_delta):

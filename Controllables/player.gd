@@ -40,7 +40,8 @@ func _physics_process(delta):
 	if Direction != Vector2.ZERO and Input.is_action_pressed("shoot") and can_shoot:
 		var Bullet = BulletScene.instantiate() #intances bullet
 		Bullet.global_position = shoot_pos.global_position # set position to marker 2d
-		Bullet.direction = (Direction).normalized() #set the bullet direction to the joystick direction
+		Bullet.direction = (Direction).normalized()
+		Bullet.rotation = Direction.angle() #set the bullet direction to the joystick direction
 		RootNode.add_child(Bullet) # spawns bullet
 		can_shoot = false
 		shoot_timer.start()

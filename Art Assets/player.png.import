@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvuh2savv2wl4"
-path="res://.godot/imported/HealthPowerUp.png-b52633924968b5856a80c0d04cf36298.ctex"
+uid="uid://ijpmqlkyilko"
+path="res://.godot/imported/player.png-c9f923b82b699471cb7d11d7c286a224.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art Assets/HealthPowerUp.png"
-dest_files=["res://.godot/imported/HealthPowerUp.png-b52633924968b5856a80c0d04cf36298.ctex"]
+source_file="res://Art Assets/player.png"
+dest_files=["res://.godot/imported/player.png-c9f923b82b699471cb7d11d7c286a224.ctex"]
 
 [params]
 

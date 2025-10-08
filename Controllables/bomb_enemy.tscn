@@ -3,11 +3,12 @@
 [ext_resource type="Script" path="res://Bomb_enemy.gd" id="1_xe07q"]
 [ext_resource type="Texture2D" uid="uid://buvgp3enr8lcj" path="res://Art Assets/bomb.png" id="2_imfp4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_darqg"]
-size = Vector2(17, 18)
+[sub_resource type="CircleShape2D" id="CircleShape2D_nrsk8"]
+radius = 47.0
 
 [node name="Bomb_enemy" type="CharacterBody2D" groups=["Bomb"]]
 texture_filter = 1
+scale = Vector2(0.2, 0.2)
 script = ExtResource("1_xe07q")
 metadata/_edit_group_ = true
 
@@ -16,6 +17,6 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_imfp4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1, -2)
+position = Vector2(-0.615, -17.73)
 scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_darqg")
+shape = SubResource("CircleShape2D_nrsk8")
