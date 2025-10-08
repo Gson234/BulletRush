@@ -1,12 +1,13 @@
-[gd_scene load_steps=14 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=15 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
+[ext_resource type="PackedScene" uid="uid://cv8t3ttofx88j" path="res://Controls/s_button.tscn" id="3_swfx4"]
+[ext_resource type="PackedScene" uid="uid://bg8um2nwns3sl" path="res://Controls/dash_button.tscn" id="4_0yght"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
-[ext_resource type="Texture2D" uid="uid://56scyqcf1c4w" path="res://Art Assets/gun.png" id="5_0qeqc"]
-[ext_resource type="Texture2D" uid="uid://hd4k1t8ti6nc" path="res://Art Assets/vecteezy_circle-illustration-circle-clipart-triangle-illustration_24788085.png" id="5_enp32"]
 [ext_resource type="PackedScene" uid="uid://d0etgnq006jbr" path="res://Objects/pause_menu.tscn" id="5_g7bsi"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
+[ext_resource type="Script" path="res://CameraD.gd" id="7_u0sbx"]
 [ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="8_acnam"]
 [ext_resource type="Script" path="res://CheckPointSpawner.gd" id="9_5gvo2"]
 [ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
@@ -23,81 +24,21 @@ script = ExtResource("1_xtyid")
 
 [node name="MovementJ" parent="CanvasLayer" instance=ExtResource("4_ks8rp")]
 texture_filter = 1
-offset_top = -242.0
-offset_bottom = 58.0
-scale = Vector2(0.81, 0.81)
+anchors_preset = -1
+anchor_right = 0.185
+offset_top = -340.285
+offset_bottom = -40.2863
+scale = Vector2(1.115, 1.115)
 
-[node name="SButton" type="Control" parent="CanvasLayer"]
-texture_filter = 1
-layout_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -346.37
-offset_top = -242.0
-offset_right = -117.37
-grow_horizontal = 0
-grow_vertical = 0
+[node name="SButton" parent="CanvasLayer" instance=ExtResource("3_swfx4")]
+offset_left = -465.92
+offset_right = -236.92
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/SButton"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -178.0
-offset_top = -182.0
-offset_right = 3822.0
-offset_bottom = 3818.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.045, 0.045)
-texture = ExtResource("5_enp32")
-
-[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer/SButton"]
-position = Vector2(88, 101)
-scale = Vector2(0.18, 0.18)
-texture_normal = ExtResource("5_0qeqc")
-action = "shoot"
-
-[node name="DashButton" type="Control" parent="CanvasLayer"]
-texture_filter = 1
-layout_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -229.0
-offset_top = -337.97
-offset_bottom = -95.9697
-grow_horizontal = 0
-grow_vertical = 0
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/DashButton"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -178.0
-offset_top = -182.0
-offset_right = 3822.0
-offset_bottom = 3818.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.045, 0.045)
-texture = ExtResource("5_enp32")
-
-[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer/DashButton"]
-position = Vector2(88, 101)
-scale = Vector2(0.18, 0.18)
-texture_normal = ExtResource("5_0qeqc")
-action = "dash"
+[node name="DashButton" parent="CanvasLayer" instance=ExtResource("4_0yght")]
+offset_left = -331.215
+offset_top = -372.784
+offset_right = -102.216
+offset_bottom = -130.786
 
 [node name="HealthLabel" type="Label" parent="CanvasLayer"]
 offset_left = 11.05
@@ -126,6 +67,8 @@ one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(2.5, 2.5)
+position_smoothing_enabled = true
+script = ExtResource("7_u0sbx")
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")

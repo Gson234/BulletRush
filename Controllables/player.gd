@@ -15,6 +15,7 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 var can_shoot = true
 var can_dash = true
 var dash_active = false
+var Direction : Vector2
 
 var Speed = 120
 var DashSpeed = 250
@@ -30,7 +31,7 @@ func _process(delta):
 # for movements and physics
 func _physics_process(delta):
 	#Moving the joystick
-	var Direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+	Direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	#Look at the direction am going
 	if Direction.length() > 0:
 		var target_direction = Direction.angle() #instant direction(x,y) to angle
