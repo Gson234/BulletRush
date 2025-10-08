@@ -5,7 +5,8 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 @onready var RootNode = $".."
 @onready var shoot_timer = $ShootTimer
 @onready var shoot_pos = $ShootPos  #marker 2d
-@onready var Healthlabel = $"../CanvasLayer/HealthLabel"
+@onready var health_label = $"../CanvasLayer/Panel/MarginContainer/HBoxContainer/HealthLabel"
+
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
 
 @onready var can_dash_timer = $CanDashTimer
@@ -67,7 +68,10 @@ func _on_shoot_timer_timeout():
 func _on_area_2d_body_entered(body):
 	if body.is_in_group("enemy"):
 		health -= 1
-		Healthlabel.text = "Health " + str(health)
+		health_label.text = str(health) + "X"
+	elif  body.is_in_group("Bomb"):
+		health -= 2
+		health_label.text = str(health) + "X"
 
 func Die():
 	if health == 0:
@@ -87,7 +91,7 @@ func _on_area_2d_area_entered(area):
 	if area.is_in_group("HealthPU"):
 		health += 1
 		$"../HealthSpawner".GeneratedHealth -= 1
-		Healthlabel.text = "Health " + str(health)
+		health_label.text = str(health) + "X"
 		area.queue_free()
 
 #DashTime
