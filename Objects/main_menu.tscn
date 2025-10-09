@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://dhb4vv1g0r70o"]
 
-[ext_resource type="Texture2D" uid="uid://k64w1dsr8r36" path="res://Art Assets/mainMenu.png" id="1_1qgkq"]
 [ext_resource type="Script" path="res://Objects/main_menu.gd" id="1_h8div"]
 [ext_resource type="Texture2D" uid="uid://sx3u7imgrhuc" path="res://Art Assets/PlayButton.png" id="2_mwi84"]
+[ext_resource type="Texture2D" uid="uid://cwfnw755r7o1p" path="res://Art Assets/file_00000000d57c6243b47c145a1ffbf455.png" id="2_w3rnu"]
 [ext_resource type="Texture2D" uid="uid://ct46xgi1adimf" path="res://Art Assets/Settings.png" id="3_hll24"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7chk"]
@@ -26,7 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1qgkq")
+texture = ExtResource("2_w3rnu")
 expand_mode = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="."]

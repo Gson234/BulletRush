@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=19 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bg8um2nwns3sl" path="res://Controls/dash_button.tscn" id="4_0yght"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
 [ext_resource type="PackedScene" uid="uid://d0etgnq006jbr" path="res://Objects/pause_menu.tscn" id="5_g7bsi"]
+[ext_resource type="Texture2D" uid="uid://b41e28vis26sp" path="res://Art Assets/joyin.png" id="5_rj72q"]
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
 [ext_resource type="Script" path="res://CameraD.gd" id="7_u0sbx"]
 [ext_resource type="Texture2D" uid="uid://cfjgesqqkjnl" path="res://Art Assets/UIHealth.png" id="7_x8to4"]
@@ -52,15 +53,33 @@ offset_top = -340.285
 offset_bottom = -40.2863
 scale = Vector2(1.115, 1.115)
 
+[node name="Base" parent="CanvasLayer/MovementJ" index="0"]
+offset_left = -144.5
+offset_top = -132.5
+offset_right = 144.5
+offset_bottom = 132.5
+scale = Vector2(0.825, 0.825)
+
+[node name="Tip" parent="CanvasLayer/MovementJ/Base" index="0"]
+anchors_preset = -1
+offset_left = -64.0
+offset_top = -57.0
+offset_right = 71.0
+offset_bottom = 57.0
+texture = ExtResource("5_rj72q")
+
 [node name="SButton" parent="CanvasLayer" instance=ExtResource("3_swfx4")]
-offset_left = -465.92
-offset_right = -236.92
+offset_left = -503.895
+offset_top = -362.93
+offset_right = -274.895
+offset_bottom = -120.932
 
 [node name="DashButton" parent="CanvasLayer" instance=ExtResource("4_0yght")]
-offset_left = -331.215
-offset_top = -372.784
-offset_right = -102.216
-offset_bottom = -130.786
+self_modulate = Color(0, 0.835294, 0, 1)
+offset_left = -339.575
+offset_top = -494.504
+offset_right = -290.725
+offset_bottom = -466.589
 
 [node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_g7bsi")]
 
@@ -285,3 +304,5 @@ position = Vector2(1212, 525)
 [connection signal="timeout" from="CheckPointSpawner/CPtimer" to="CheckPointSpawner" method="_on_timer_timeout"]
 [connection signal="timeout" from="Bomb_spawner/BombTimer" to="Bomb_spawner" method="_on_bomb_timer_timeout"]
 [connection signal="timeout" from="HealthSpawner/HealthTimer" to="HealthSpawner" method="_on_health_timer_timeout"]
+
+[editable path="CanvasLayer/MovementJ"]
