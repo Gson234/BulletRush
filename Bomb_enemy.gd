@@ -1,6 +1,6 @@
 extends CharacterBody2D
 @onready var player = get_parent().get_parent().get_node("Player")
-
+var health = 7
 
 var speed
 
