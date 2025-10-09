@@ -78,7 +78,6 @@ func Die():
 		get_tree().paused = true
 		print("game over")
 
-
 func _on_area_2d_area_entered(area):
 	if area.is_in_group("CP"):
 		var CheckpointSpawner = $"../CheckPointSpawner"
