@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjnhadbjomrp"]
+
+[ext_resource type="Texture2D" uid="uid://djwanetdp1fje" path="res://Art Assets/walls.png" id="1_dg20o"]
+
+[node name="Walls" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dg20o")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+rotation = 1.5708
+polygon = PackedVector2Array(22, 249, 46, 249, 52, 248, 58, 244, 63, 239, 66, 235, 67, 231, 67, 136, 67, 49, 67, -36, 67, -128, 67, -220, 67, -231, 64, -238, 59, -243, 54, -247, 52, -248, 45, -248, -1.00001, -248, -43, -248, -52, -248, -56, -247, -61, -243, -65, -238, -69, -232, -69, -144, -69, -49, -69, 40, -69, 175, -69, 233, -65, 240, -59, 246, -52, 249)

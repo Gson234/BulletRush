@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=19 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -10,11 +10,11 @@
 [ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
 [ext_resource type="Script" path="res://CameraD.gd" id="7_u0sbx"]
 [ext_resource type="Texture2D" uid="uid://cfjgesqqkjnl" path="res://Art Assets/UIHealth.png" id="7_x8to4"]
-[ext_resource type="Texture2D" uid="uid://cr7ben2vdc3cy" path="res://icon.svg" id="8_acnam"]
 [ext_resource type="Script" path="res://CheckPointSpawner.gd" id="9_5gvo2"]
 [ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
 [ext_resource type="Script" path="res://Bomb_spawner.gd" id="11_rowmr"]
 [ext_resource type="Script" path="res://HealthSpawner.gd" id="12_450p4"]
+[ext_resource type="PackedScene" uid="uid://bjnhadbjomrp" path="res://Objects/walls.tscn" id="13_yndiw"]
 [ext_resource type="Texture2D" uid="uid://bbsnvjihbphmv" path="res://Art Assets/GameSceneBackground.png" id="14_kftt3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7i51o"]
@@ -32,9 +32,6 @@ corner_radius_bottom_left = 10
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_7my0o"]
 noise_type = 0
 frequency = 0.015
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
-size = Vector2(1233.33, 38.4259)
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
@@ -164,78 +161,147 @@ autostart = true
 
 [node name="Walls" type="Node2D" parent="."]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="Walls"]
+[node name="Up" type="Node2D" parent="Walls"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
+[node name="Obstacles wals" parent="Walls/Up" instance=ExtResource("9_10whr")]
 position = Vector2(631, 0)
-scale = Vector2(1.08, 1.08)
-shape = SubResource("RectangleShape2D_ycbqt")
+disable_mode = 1
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
-position = Vector2(631, 719.03)
-scale = Vector2(1.08, 1.08)
-shape = SubResource("RectangleShape2D_ycbqt")
+[node name="Obstacles wals5" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(408.04, 0)
+disable_mode = 1
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
-position = Vector2(1273, 281)
+[node name="Obstacles wals6" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(182.84, 0)
+disable_mode = 1
+
+[node name="Obstacles wals7" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(-41.49, 0)
+disable_mode = 1
+
+[node name="Obstacles wals2" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(855.99, 0)
+disable_mode = 1
+
+[node name="Obstacles wals3" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(1081.4, 0)
+disable_mode = 1
+
+[node name="Obstacles wals4" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(1306.32, 0)
+disable_mode = 1
+
+[node name="left" type="Node2D" parent="Walls"]
 rotation = 1.5708
-scale = Vector2(1.08, 1.08)
-shape = SubResource("RectangleShape2D_ycbqt")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Walls/CharacterBody2D"]
-position = Vector2(-3, 376)
+[node name="Obstacles wals" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(631, 0)
+disable_mode = 1
+
+[node name="Obstacles wals5" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(408.04, 0)
+disable_mode = 1
+
+[node name="Obstacles wals6" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(182.84, 0)
+disable_mode = 1
+
+[node name="Obstacles wals7" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(-41.49, 0)
+disable_mode = 1
+
+[node name="Obstacles wals2" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(855.99, 0)
+disable_mode = 1
+
+[node name="Obstacles wals3" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(1081.4, 0)
+disable_mode = 1
+
+[node name="Obstacles wals4" parent="Walls/left" instance=ExtResource("9_10whr")]
+position = Vector2(1306.32, 0)
+disable_mode = 1
+
+[node name="right" type="Node2D" parent="Walls"]
+position = Vector2(1280, 0)
 rotation = 1.5708
-scale = Vector2(1.08, 1.08)
-shape = SubResource("RectangleShape2D_ycbqt")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/CharacterBody2D"]
-position = Vector2(628.5, -13)
-scale = Vector2(10.9766, 1)
-texture = ExtResource("8_acnam")
+[node name="Obstacles wals" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(631, 0)
+disable_mode = 1
 
-[node name="Sprite2D2" type="Sprite2D" parent="Walls/CharacterBody2D"]
-position = Vector2(634, 725)
-scale = Vector2(10.9766, 1)
-texture = ExtResource("8_acnam")
+[node name="Obstacles wals5" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(408.04, 0)
+disable_mode = 1
 
-[node name="Sprite2D3" type="Sprite2D" parent="Walls/CharacterBody2D"]
-position = Vector2(1302, 388)
-rotation = 1.57079
-scale = Vector2(10.9766, 1)
-texture = ExtResource("8_acnam")
+[node name="Obstacles wals6" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(182.84, 0)
+disable_mode = 1
 
-[node name="Sprite2D4" type="Sprite2D" parent="Walls/CharacterBody2D"]
-position = Vector2(-13, 442)
-rotation = 1.57079
-scale = Vector2(10.9766, 1)
-texture = ExtResource("8_acnam")
+[node name="Obstacles wals7" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(-41.49, 0)
+disable_mode = 1
+
+[node name="Obstacles wals2" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(855.99, 0)
+disable_mode = 1
+
+[node name="Obstacles wals3" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(1081.4, 0)
+disable_mode = 1
+
+[node name="Obstacles wals4" parent="Walls/right" instance=ExtResource("9_10whr")]
+position = Vector2(1306.32, 0)
+disable_mode = 1
+
+[node name="down" type="Node2D" parent="Walls"]
+position = Vector2(0, 725)
+
+[node name="Obstacles wals" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(631, 0)
+disable_mode = 1
+
+[node name="Obstacles wals5" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(408.04, 0)
+disable_mode = 1
+
+[node name="Obstacles wals6" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(182.84, 0)
+disable_mode = 1
+
+[node name="Obstacles wals7" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(-41.49, 0)
+disable_mode = 1
+
+[node name="Obstacles wals2" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(855.99, 0)
+disable_mode = 1
+
+[node name="Obstacles wals3" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(1081.4, 0)
+disable_mode = 1
+
+[node name="Obstacles wals4" parent="Walls/down" instance=ExtResource("9_10whr")]
+position = Vector2(1306.32, 0)
+disable_mode = 1
 
 [node name="Obstacles" type="Node2D" parent="."]
 
-[node name="Obstacles wals" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(284, 178)
+[node name="Walls" parent="Obstacles" instance=ExtResource("13_yndiw")]
+position = Vector2(301, 170)
+scale = Vector2(0.4, 0.4)
 
-[node name="Obstacles wals2" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(225, 178)
+[node name="Walls3" parent="Obstacles" instance=ExtResource("13_yndiw")]
+position = Vector2(1000, 170)
+scale = Vector2(0.4, 0.4)
 
-[node name="Obstacles wals3" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(902, 167)
+[node name="Walls4" parent="Obstacles" instance=ExtResource("13_yndiw")]
+position = Vector2(1000, 500)
+scale = Vector2(0.4, 0.4)
 
-[node name="Obstacles wals4" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(956.5, 552)
-scale = Vector2(1.835, 1.835)
-
-[node name="Obstacles wals5" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(957, 167)
-
-[node name="Obstacles wals6" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(234, 476)
-
-[node name="Obstacles wals7" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(284, 476)
-
-[node name="Obstacles wals8" parent="Obstacles" instance=ExtResource("9_10whr")]
-position = Vector2(284, 538)
+[node name="Walls2" parent="Obstacles" instance=ExtResource("13_yndiw")]
+position = Vector2(301, 500)
+scale = Vector2(0.4, 0.4)
 
 [node name="CheckPointSpawner" type="Node2D" parent="."]
 script = ExtResource("9_5gvo2")
