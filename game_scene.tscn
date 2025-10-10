@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=20 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -28,6 +28,10 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7my0o"]
+noise_type = 0
+frequency = 0.015
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycbqt"]
 size = Vector2(1233.33, 38.4259)
@@ -145,10 +149,12 @@ scale = Vector2(0.3, 0.3)
 wait_time = 0.1
 one_shot = true
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" groups=["camera"]]
 zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 script = ExtResource("7_u0sbx")
+max_roll = 0.03
+noise = SubResource("FastNoiseLite_7my0o")
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")
