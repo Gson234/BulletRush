@@ -1,17 +1,18 @@
 [gd_scene load_steps=3 format=3 uid="uid://dnqay2u0w2w3a"]
 
-[ext_resource type="Texture2D" uid="uid://l6605t2whur8" path="res://checkpoint.png" id="1_35kn2"]
+[ext_resource type="Texture2D" uid="uid://dlyi5pba8ilpp" path="res://Art Assets/checkpoint.png" id="1_u4jpo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yyiwk"]
 
 [node name="CheckPoint" type="Area2D" groups=["CP"]]
 texture_filter = 1
-scale = Vector2(1.27, 1.27)
+scale = Vector2(2, 2)
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2(0.435, 0.435)
-shape = SubResource("RectangleShape2D_yyiwk")
-
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_35kn2")
+scale = Vector2(-0.025, -0.025)
+texture = ExtResource("1_u4jpo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.585, 0.585)
+shape = SubResource("RectangleShape2D_yyiwk")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=18 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -28,10 +28,6 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_7my0o"]
-noise_type = 0
-frequency = 0.015
 
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
@@ -88,10 +84,10 @@ offset_bottom = -466.589
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -258.0
-offset_top = 35.0
-offset_right = -75.0
-offset_bottom = 153.0
+offset_left = -345.4
+offset_top = 95.705
+offset_right = -162.401
+offset_bottom = 213.705
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0, 0.917647, 0.988235, 1)
 theme_override_colors/font_outline_color = Color(0, 0.270588, 0.498039, 1)
@@ -102,10 +98,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-offset_left = 55.04
-offset_top = 27.36
-offset_right = 261.12
-offset_bottom = 133.2
+offset_left = 164.845
+offset_top = 85.7
+offset_right = 370.925
+offset_bottom = 191.54
 theme_override_styles/panel = SubResource("StyleBoxFlat_7i51o")
 metadata/_edit_use_anchors_ = true
 
@@ -133,9 +129,11 @@ text = "5 X
 "
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(89.41, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 texture = ExtResource("7_x8to4")
-expand_mode = 2
+expand_mode = 4
 
 [node name="Player" parent="." instance=ExtResource("1_7t0pi")]
 texture_filter = 1
@@ -151,7 +149,6 @@ zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 script = ExtResource("7_u0sbx")
 max_roll = 0.03
-noise = SubResource("FastNoiseLite_7my0o")
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")

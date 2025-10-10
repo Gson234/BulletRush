@@ -70,9 +70,11 @@ func _on_area_2d_body_entered(body):
 	if body.is_in_group("enemy"):
 		health -= 1
 		health_label.text = str(health) + "X"
+		body.queue_free()
 	elif  body.is_in_group("Bomb"):
 		health -= 2
 		health_label.text = str(health) + "X"
+		body.queue_free()
 
 func Die():
 	if health == 0:

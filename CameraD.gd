@@ -1,14 +1,14 @@
 extends Camera2D
 @onready var player = $".."
 
-@export var decay := 0.8 # How fast the shake fades [0–1].
+@export var decay := 0.7 # How fast the shake fades [0–1].
 @export var max_offset := Vector2(100, 75) # Max camera movement in pixels.
 @export var max_roll := 0.05 # Max camera rotation (radians, use low value).
 @export var noise : FastNoiseLite # Drag in FastNoiseLite from inspector.
 
 var noise_y := 0.0
 var trauma := 0.0
-var trauma_pwr := 3.0 # Higher = more punchy.
+var trauma_pwr := 2.0 # Higher = more punchy.
 
 func _ready():
 	randomize()
