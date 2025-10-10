@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var BulletScene = preload("res://Objects/bullet.tscn")
-
+@onready var camera_2d = $Camera2D
 @onready var RootNode = $".."
 @onready var shoot_timer = $ShootTimer
 @onready var shoot_pos = $ShootPos  #marker 2d
@@ -69,10 +69,12 @@ func _on_shoot_timer_timeout():
 func _on_area_2d_body_entered(body):
 	if body.is_in_group("enemy"):
 		health -= 1
+		camera_2d.Trigger_shake(randf_range(5.0 , 6.0) , 12.0)
 		health_label.text = str(health) + "X"
 		body.queue_free()
 	elif  body.is_in_group("Bomb"):
 		health -= 2
+		camera_2d.Trigger_shake(randf_range(7.5 , 9.0) , 8.0)
 		health_label.text = str(health) + "X"
 		body.queue_free()
 

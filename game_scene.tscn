@@ -148,7 +148,6 @@ one_shot = true
 zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 script = ExtResource("7_u0sbx")
-max_roll = 0.03
 
 [node name="EnemySpawner" type="Node2D" parent="."]
 script = ExtResource("7_sq2xq")
