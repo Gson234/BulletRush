@@ -14,6 +14,7 @@ texture_filter = 1
 texture = ExtResource("2_ivh58")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+visible = false
 position = Vector2(-10.025, -4.47501)
 scale = Vector2(5.905, 5.905)
 polygon = PackedVector2Array(-7.78578, -9.91109, -7.95512, 11.0881, -7.10838, 11.7655, 11.5199, 1.09653, 11.6892, 0.588486, 11.3505, 0.0804405, -6.43099, -10.0804)
@@ -27,6 +28,7 @@ visible = false
 polygon = PackedVector2Array(-19.145, -21, 15.855, 0, -19.145, 18)
 
 [node name="Area2D" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D"]
 scale = Vector2(6.92, 6.92)

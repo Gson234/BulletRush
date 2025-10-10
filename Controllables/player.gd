@@ -53,6 +53,7 @@ func _physics_process(delta):
 		dash_active = true
 		can_dash_timer.start()
 		dash_active_timer.start()
+		$"../CanvasLayer/DashButton".visible = false
 		
 	if dash_active:
 		velocity = Direction * DashSpeed
@@ -99,3 +100,4 @@ func _on_dash_t_ime_timeout():
 
 func _on_can_dash_timer_timeout():
 	can_dash = true
+	$"../CanvasLayer/DashButton".visible = true
