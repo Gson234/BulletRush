@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 var BulletScene = preload("res://Objects/bullet.tscn")
+var GhostScene = preload("res://Objects/ghost.tscn")
+
 @onready var camera_2d = $Camera2D
 @onready var RootNode = $".."
 @onready var shoot_timer = $ShootTimer
@@ -10,7 +12,6 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 @onready var can_dash_timer = $CanDashTimer
 @onready var dash_active_timer = $DashActiveTime
 
-var tween : Tween
 var can_shoot = true
 var can_dash = true
 var dash_active = false
@@ -58,8 +59,22 @@ func _physics_process(delta):
 		velocity = Direction * DashSpeed
 	else:
 		velocity = Direction * Speed
+		
+	#Ghost Trails
+	if dash_active and !$GhostTimer.is_stopped():
+		pass # already running
+	elif dash_active and $GhostTimer.is_stopped():
+		$GhostTimer.start()
+	elif not dash_active and !$GhostTimer.is_stopped():
+		$GhostTimer.stop()
 	#print(velocity)
 	move_and_slide()
+
+func add_ghost():
+	var ghost = GhostScene.instantiate()
+	ghost.Set_Property(global_position,scale,rotation)
+	get_parent().get_node("GhostTrails").add_child(ghost)
+
 #Shoot bullet timer
 func _on_shoot_timer_timeout():
 	can_shoot = true
@@ -104,3 +119,6 @@ func _on_dash_t_ime_timeout():
 func _on_can_dash_timer_timeout():
 	can_dash = true
 	$"../CanvasLayer/DashButton".visible = true
+
+func _on_ghost_timer_timeout():
+	add_ghost()

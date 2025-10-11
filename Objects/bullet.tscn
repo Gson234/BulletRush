@@ -7,6 +7,7 @@
 background_mode = 3
 glow_enabled = true
 glow_blend_mode = 0
+fog_light_energy = 0.0
 
 [node name="Bullet" type="CharacterBody2D"]
 position = Vector2(0, 1)
@@ -28,13 +29,12 @@ autostart = true
 [node name="Colis" type="CollisionPolygon2D" parent="Area2D"]
 polygon = PackedVector2Array(-31.6667, -1.66667, -16.6667, -8.33333, 78.3333, -18.3333, 103.333, -16.6667, 115, -5, 116.667, -1.66667, 116.667, 11.6667, 111.667, 21.6667, 103.333, 28.3333, 80, 28.3333, 51.6667, 23.3333, -3.33333, 21.6667, -26.6667, 16.6667, -31.6667, 13.3333, -35, 8.33333)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_vpini")
-
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(2, 2.86, 1.81, 1)
-scale = Vector2(1, 1)
 texture = ExtResource("2_qd66v")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Sprite2D"]
+environment = SubResource("Environment_vpini")
 
 [connection signal="timeout" from="Despawn" to="." method="_on_despawn_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

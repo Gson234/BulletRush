@@ -32,14 +32,6 @@ corner_radius_bottom_left = 10
 [node name="GameScene" type="Node"]
 script = ExtResource("1_xtyid")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("14_kftt3")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="MovementJ" parent="CanvasLayer" instance=ExtResource("4_ks8rp")]
@@ -89,6 +81,7 @@ offset_top = 95.705
 offset_right = -162.401
 offset_bottom = 213.705
 grow_horizontal = 0
+scale = Vector2(1.2, 1.2)
 theme_override_colors/font_color = Color(0, 0.917647, 0.988235, 1)
 theme_override_colors/font_outline_color = Color(0, 0.270588, 0.498039, 1)
 theme_override_constants/outline_size = 5
@@ -102,6 +95,7 @@ offset_left = 164.845
 offset_top = 85.7
 offset_right = 370.925
 offset_bottom = 191.54
+scale = Vector2(1.3, 1.3)
 theme_override_styles/panel = SubResource("StyleBoxFlat_7i51o")
 metadata/_edit_use_anchors_ = true
 
@@ -135,9 +129,23 @@ size_flags_horizontal = 3
 texture = ExtResource("7_x8to4")
 expand_mode = 4
 
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -152.0
+offset_right = 128.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_kftt3")
+
+[node name="GhostTrails" type="Node2D" parent="."]
+
 [node name="Player" parent="." instance=ExtResource("1_7t0pi")]
 texture_filter = 1
-position = Vector2(632, 368)
+position = Vector2(637.035, 368)
 scale = Vector2(0.3, 0.3)
 
 [node name="ShootTimer" type="Timer" parent="Player"]
@@ -157,42 +165,9 @@ autostart = true
 
 [node name="Walls" type="Node2D" parent="."]
 
-[node name="Up" type="Node2D" parent="Walls"]
-
-[node name="Obstacles wals" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(631, 0)
-disable_mode = 1
-
-[node name="Obstacles wals5" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(408.04, 0)
-disable_mode = 1
-
-[node name="Obstacles wals6" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(182.84, 0)
-disable_mode = 1
-
-[node name="Obstacles wals7" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(-41.49, 0)
-disable_mode = 1
-
-[node name="Obstacles wals2" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(855.99, 0)
-disable_mode = 1
-
-[node name="Obstacles wals3" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(1081.4, 0)
-disable_mode = 1
-
-[node name="Obstacles wals4" parent="Walls/Up" instance=ExtResource("9_10whr")]
-position = Vector2(1306.32, 0)
-disable_mode = 1
-
 [node name="left" type="Node2D" parent="Walls"]
+position = Vector2(0, 180.43)
 rotation = 1.5708
-
-[node name="Obstacles wals" parent="Walls/left" instance=ExtResource("9_10whr")]
-position = Vector2(631, 0)
-disable_mode = 1
 
 [node name="Obstacles wals5" parent="Walls/left" instance=ExtResource("9_10whr")]
 position = Vector2(408.04, 0)
@@ -206,25 +181,9 @@ disable_mode = 1
 position = Vector2(-41.49, 0)
 disable_mode = 1
 
-[node name="Obstacles wals2" parent="Walls/left" instance=ExtResource("9_10whr")]
-position = Vector2(855.99, 0)
-disable_mode = 1
-
-[node name="Obstacles wals3" parent="Walls/left" instance=ExtResource("9_10whr")]
-position = Vector2(1081.4, 0)
-disable_mode = 1
-
-[node name="Obstacles wals4" parent="Walls/left" instance=ExtResource("9_10whr")]
-position = Vector2(1306.32, 0)
-disable_mode = 1
-
 [node name="right" type="Node2D" parent="Walls"]
-position = Vector2(1280, 0)
+position = Vector2(1280, 177.1)
 rotation = 1.5708
-
-[node name="Obstacles wals" parent="Walls/right" instance=ExtResource("9_10whr")]
-position = Vector2(631, 0)
-disable_mode = 1
 
 [node name="Obstacles wals5" parent="Walls/right" instance=ExtResource("9_10whr")]
 position = Vector2(408.04, 0)
@@ -238,20 +197,8 @@ disable_mode = 1
 position = Vector2(-41.49, 0)
 disable_mode = 1
 
-[node name="Obstacles wals2" parent="Walls/right" instance=ExtResource("9_10whr")]
-position = Vector2(855.99, 0)
-disable_mode = 1
-
-[node name="Obstacles wals3" parent="Walls/right" instance=ExtResource("9_10whr")]
-position = Vector2(1081.4, 0)
-disable_mode = 1
-
-[node name="Obstacles wals4" parent="Walls/right" instance=ExtResource("9_10whr")]
-position = Vector2(1306.32, 0)
-disable_mode = 1
-
 [node name="down" type="Node2D" parent="Walls"]
-position = Vector2(0, 725)
+position = Vector2(121.78, 725)
 
 [node name="Obstacles wals" parent="Walls/down" instance=ExtResource("9_10whr")]
 position = Vector2(631, 0)
@@ -277,8 +224,31 @@ disable_mode = 1
 position = Vector2(1081.4, 0)
 disable_mode = 1
 
-[node name="Obstacles wals4" parent="Walls/down" instance=ExtResource("9_10whr")]
-position = Vector2(1306.32, 0)
+[node name="Up" type="Node2D" parent="Walls"]
+position = Vector2(121.705, 0)
+
+[node name="Obstacles wals" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(631, 0)
+disable_mode = 1
+
+[node name="Obstacles wals5" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(408.04, 0)
+disable_mode = 1
+
+[node name="Obstacles wals6" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(182.84, 0)
+disable_mode = 1
+
+[node name="Obstacles wals7" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(-41.49, 0)
+disable_mode = 1
+
+[node name="Obstacles wals2" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(855.99, 0)
+disable_mode = 1
+
+[node name="Obstacles wals3" parent="Walls/Up" instance=ExtResource("9_10whr")]
+position = Vector2(1081.4, 0)
 disable_mode = 1
 
 [node name="Obstacles" type="Node2D" parent="."]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d15beo0whofga"]
+
+[ext_resource type="Texture2D" uid="uid://ijpmqlkyilko" path="res://Art Assets/player.png" id="1_4h3ci"]
+[ext_resource type="Script" path="res://Ghost.gd" id="2_ethcp"]
+
+[node name="Ghost" type="Sprite2D"]
+modulate = Color(0.529412, 0.537255, 0.541176, 1)
+show_behind_parent = true
+texture = ExtResource("1_4h3ci")
+script = ExtResource("2_ethcp")
