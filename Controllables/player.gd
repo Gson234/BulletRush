@@ -44,6 +44,7 @@ func _physics_process(delta):
 		Bullet.direction = (Direction).normalized()
 		Bullet.rotation = Direction.angle() #set the bullet direction to the joystick direction
 		RootNode.add_child(Bullet) # spawns bullet
+		Bullet.PlayShootingSoung()
 		can_shoot = false
 		shoot_timer.start()
 		

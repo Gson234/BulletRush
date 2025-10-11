@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene load_steps=20 format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
 [ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://HealthSpawner.gd" id="12_450p4"]
 [ext_resource type="PackedScene" uid="uid://bjnhadbjomrp" path="res://Objects/walls.tscn" id="13_yndiw"]
 [ext_resource type="Texture2D" uid="uid://bbsnvjihbphmv" path="res://Art Assets/GameSceneBackground.png" id="14_kftt3"]
+[ext_resource type="AudioStream" uid="uid://wjdf7tlq61nf" path="res://Music/80s_song_mastered.mp3" id="17_cwyed"]
+[ext_resource type="AudioStream" uid="uid://xesvghsxvsop" path="res://Music/Synth City.mp3" id="18_sd0hp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7i51o"]
 bg_color = Color(0.6, 0.6, 0.6, 0.180392)
@@ -338,6 +340,18 @@ position = Vector2(1079, 330)
 position = Vector2(1212, 525)
 
 [node name="ParticleHolder" type="Node2D" parent="."]
+
+[node name="Music" type="Node2D" parent="."]
+
+[node name="mu1" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("17_cwyed")
+volume_db = -25.0
+pitch_scale = 1.5
+
+[node name="mu2" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("18_sd0hp")
+volume_db = -30.0
+pitch_scale = 1.5
 
 [connection signal="timeout" from="Player/ShootTimer" to="Player" method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]
