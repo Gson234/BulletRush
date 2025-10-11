@@ -16,6 +16,7 @@ func _physics_process(delta):
 	rotation = lerp_angle(rotation,target_rotation,0.009)
 	
 func kill():
+	$AnimationPlayer.play("hit_flash")
 	AddParticle()
 	queue_free()
 	get_tree().get_first_node_in_group("camera").Trigger_shake(randf_range(9.0,13.0),10.0)

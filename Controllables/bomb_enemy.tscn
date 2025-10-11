@@ -1,10 +1,54 @@
-[gd_scene load_steps=4 format=3 uid="uid://cts7usintlorc"]
+[gd_scene load_steps=9 format=3 uid="uid://cts7usintlorc"]
 
 [ext_resource type="Script" path="res://Bomb_enemy.gd" id="1_xe07q"]
+[ext_resource type="Shader" uid="uid://g30g4k7twqcc" path="res://Controllables/bomb_enemy.tres" id="2_e1yy0"]
 [ext_resource type="Texture2D" uid="uid://buvgp3enr8lcj" path="res://Art Assets/bomb.png" id="2_imfp4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mf5k"]
+resource_local_to_scene = true
+shader = ExtResource("2_e1yy0")
+shader_parameter/BooleanParameter = false
+shader_parameter/tint = Color(1, 0.301961, 0.101961, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nrsk8"]
 radius = 47.0
+
+[sub_resource type="Animation" id="Animation_f0nvr"]
+resource_name = "HitFlash"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/BooleanParameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_jkblf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/BooleanParameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bfagn"]
+_data = {
+"HitFlash": SubResource("Animation_f0nvr"),
+"RESET": SubResource("Animation_jkblf")
+}
 
 [node name="Bomb_enemy" type="CharacterBody2D" groups=["Bomb"]]
 texture_filter = 1
@@ -13,6 +57,7 @@ script = ExtResource("1_xe07q")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_1mf5k")
 scale = Vector2(2, 2)
 texture = ExtResource("2_imfp4")
 
@@ -20,3 +65,8 @@ texture = ExtResource("2_imfp4")
 position = Vector2(-0.615, -17.73)
 scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_nrsk8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bfagn")
+}

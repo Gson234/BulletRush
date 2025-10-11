@@ -18,14 +18,15 @@ func _physics_process(delta):
 #Gets triggered when hit by a bullet
 func kill_Bomb():
 	AddParticle()
-	get_tree().get_first_node_in_group("camera").Trigger_shake(randf_range(15.0,20.0),4.0)
+	get_tree().get_first_node_in_group("camera").Trigger_shake(randf_range(17.0,20.0),3.5.0)
 	queue_free()
 	
 func AddParticle():
 	var particle = ParticleScene.instantiate()
 	particle.position = global_position
 	particle.emitting = true
-	particle.scale = scale
 	particle.Destroy()
 	get_parent().get_parent().get_node("ParticleHolder").add_child(particle)
 	
+func Hit_Flash():
+	$AnimationPlayer.play("HitFlash")

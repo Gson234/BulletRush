@@ -16,6 +16,8 @@ func _on_area_2d_body_entered(body):
 		body.kill()
 	elif body.is_in_group("Bomb"):
 		body.health -= 1
+		if body.health >= 1:
+			body.Hit_Flash()
 		if body.health < 1:
 			body.kill_Bomb()
 			

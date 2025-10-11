@@ -1,7 +1,39 @@
-[gd_scene load_steps=3 format=3 uid="uid://kv4f2k3uu54p"]
+[gd_scene load_steps=8 format=3 uid="uid://kv4f2k3uu54p"]
 
 [ext_resource type="Script" path="res://Controllables/enemy.gd" id="1_arb00"]
 [ext_resource type="Texture2D" uid="uid://dxy34kmpwuwo4" path="res://Art Assets/enemy.png" id="1_vqjlh"]
+[ext_resource type="Shader" uid="uid://brd8xatx6ectu" path="res://Controllables/enemy.tres" id="2_dnrgu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jmwqk"]
+resource_local_to_scene = true
+shader = ExtResource("2_dnrgu")
+shader_parameter/BooleanParameter = false
+shader_parameter/tint = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_g78xr"]
+resource_name = "hit_flash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/BooleanParameter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_u3nyy"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_blxc5"]
+_data = {
+"RESET": SubResource("Animation_u3nyy"),
+"hit_flash": SubResource("Animation_g78xr")
+}
 
 [node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
 texture_filter = 1
@@ -11,7 +43,13 @@ script = ExtResource("1_arb00")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_jmwqk")
 texture = ExtResource("1_vqjlh")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(-68.4211, -61.8421, 68.4211, -61.8421, 71.0526, -57.8947, 3.94737, 63.1579, 0, 64.4737, -3.94737, 63.1579, -71.0526, -56.5789, -71.0526, -60.5263)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_blxc5")
+}

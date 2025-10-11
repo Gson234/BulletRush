@@ -1,7 +1,51 @@
-[gd_scene load_steps=3 format=3 uid="uid://yscke16ebv4o"]
+[gd_scene load_steps=8 format=3 uid="uid://yscke16ebv4o"]
 
 [ext_resource type="Script" path="res://Controllables/player.gd" id="1_c72k2"]
 [ext_resource type="Texture2D" uid="uid://ijpmqlkyilko" path="res://Art Assets/player.png" id="2_ivh58"]
+[ext_resource type="Shader" uid="uid://cy8u16l37f4x0" path="res://Controllables/player.tres" id="2_t5buk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dx7cn"]
+resource_local_to_scene = true
+shader = ExtResource("2_t5buk")
+shader_parameter/TintFlash = false
+shader_parameter/Tint = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_mecsu"]
+resource_name = "HitFlash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/TintFlash")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_flb57"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/TintFlash")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_84ik1"]
+_data = {
+"HitFlash": SubResource("Animation_mecsu"),
+"RESET": SubResource("Animation_flb57")
+}
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_c72k2")
@@ -40,7 +84,13 @@ wait_time = 0.15
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
+material = SubResource("ShaderMaterial_dx7cn")
 texture = ExtResource("2_ivh58")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_84ik1")
+}
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

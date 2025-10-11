@@ -82,14 +82,17 @@ func _on_shoot_timer_timeout():
 #detects if enemy has entered
 func _on_area_2d_body_entered(body):
 	if body.is_in_group("enemy"):
+		$AnimationPlayer.play("HitFlash")
 		health -= 1
-		camera_2d.Trigger_shake(randf_range(5.0 , 6.0) , 12.0)
+		camera_2d.Trigger_shake(randf_range(6.0 , 7.5) , 10.0)
 		health_label.text = str(health) + "X"
 		body.queue_free()
 	elif  body.is_in_group("Bomb"):
+		$AnimationPlayer.play("HitFlash")
 		health -= 2
-		camera_2d.Trigger_shake(randf_range(7.5 , 9.0) , 8.0)
+		camera_2d.Trigger_shake(randf_range(7.5 , 9.0) , 6.0)
 		health_label.text = str(health) + "X"
+		body.AddParticle()
 		body.queue_free()
 
 func Die():
