@@ -6,13 +6,11 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 @onready var shoot_timer = $ShootTimer
 @onready var shoot_pos = $ShootPos  #marker 2d
 @onready var health_label = $"../CanvasLayer/Panel/MarginContainer/HBoxContainer/HealthLabel"
-
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
-
 @onready var can_dash_timer = $CanDashTimer
 @onready var dash_active_timer = $DashActiveTime
 
-
+var tween : Tween
 var can_shoot = true
 var can_dash = true
 var dash_active = false
@@ -36,7 +34,8 @@ func _physics_process(delta):
 	#Look at the direction am going
 	if Direction.length() > 0:
 		var target_direction = Direction.angle() #instant direction(x,y) to angle
-		rotation = lerp_angle(rotation,target_direction,11 * delta) #rotates it to that angle
+		rotation = lerp_angle(rotation,target_direction,12 * delta) #rotates it to that angle
+	
 	#Shooting bullets
 	if Direction != Vector2.ZERO and Input.is_action_pressed("shoot") and can_shoot:
 		var Bullet = BulletScene.instantiate() #intances bullet
