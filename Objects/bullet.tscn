@@ -5,9 +5,10 @@
 [ext_resource type="AudioStream" uid="uid://dqfci2art0tsp" path="res://Music/laser_shooting_sfx.wav" id="3_tup7d"]
 
 [sub_resource type="Environment" id="Environment_vpini"]
+resource_local_to_scene = true
 background_mode = 3
 glow_enabled = true
-glow_blend_mode = 0
+glow_blend_mode = 1
 fog_light_energy = 0.0
 
 [node name="Bullet" type="CharacterBody2D"]

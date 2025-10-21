@@ -1,27 +1,38 @@
-[gd_scene load_steps=4 format=3 uid="uid://dp2j4d0rp87s3"]
+[gd_scene load_steps=6 format=3 uid="uid://dp2j4d0rp87s3"]
 
 [ext_resource type="Script" path="res://Objects/particle_enemy.gd" id="1_3ktje"]
+[ext_resource type="Texture2D" uid="uid://crm6en08kua6y" path="res://Art Assets/eneexplode.png" id="1_dwcrp"]
 
 [sub_resource type="Curve" id="Curve_j2ylr"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.700758, 0.969811), -1.26792, -1.26792, 0, 0, Vector2(0.981061, 0.0339622), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.458333, 0.320755), -1.26792, -1.26792, 0, 0, Vector2(0.981061, 0.0339622), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_hbw4m"]
 offsets = PackedFloat32Array(0.60177, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="Environment" id="Environment_p3sbn"]
+resource_local_to_scene = true
+background_mode = 3
+glow_enabled = true
+glow_blend_mode = 1
+
 [node name="ParticleEnemy" type="CPUParticles2D"]
-modulate = Color(0.96, 0.0288, 0.0443198, 1)
+modulate = Color(1.06275, 0, 0.360784, 1)
+texture_filter = 1
 emitting = false
-amount = 70
+amount = 15
 lifetime = 0.5
 one_shot = true
+speed_scale = 1.2
 explosiveness = 1.0
-lifetime_randomness = 0.32
+lifetime_randomness = 0.57
+texture = ExtResource("1_dwcrp")
 spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 50.0
 initial_velocity_max = 70.0
+scale_amount_min = 0.5
 scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_j2ylr")
 color_initial_ramp = SubResource("Gradient_hbw4m")
@@ -29,5 +40,8 @@ script = ExtResource("1_3ktje")
 
 [node name="ParticleEnemyTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p3sbn")
 
 [connection signal="timeout" from="ParticleEnemyTimer" to="." method="_on_particle_enemy_timer_timeout"]
