@@ -4,12 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://gwoa3i0u4kkf" path="res://Art Assets/Bullet.png" id="2_qd66v"]
 [ext_resource type="AudioStream" uid="uid://dqfci2art0tsp" path="res://Music/laser_shooting_sfx.wav" id="3_tup7d"]
 
-[sub_resource type="Environment" id="Environment_vpini"]
-resource_local_to_scene = true
-background_mode = 3
-glow_enabled = true
-glow_blend_mode = 1
-fog_light_energy = 0.0
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_omg2e"]
+blend_mode = 1
 
 [node name="Bullet" type="CharacterBody2D"]
 position = Vector2(0, 1)
@@ -33,10 +29,8 @@ polygon = PackedVector2Array(-31.6667, -1.66667, -16.6667, -8.33333, 78.3333, -1
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(2, 2.86, 1.81, 1)
+material = SubResource("CanvasItemMaterial_omg2e")
 texture = ExtResource("2_qd66v")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Sprite2D"]
-environment = SubResource("Environment_vpini")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_tup7d")

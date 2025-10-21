@@ -1,0 +1,13 @@
+[gd_resource type="VisualShader" format=3 uid="uid://d17cjbc7quepi"]
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_add;
+
+
+
+"
+graph_offset = Vector2(190.109, 99.8909)
+mode = 1
+modes/blend = 1
+flags/light_only = false

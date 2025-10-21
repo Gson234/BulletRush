@@ -1,7 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://dw1r10khruxfi"]
+[gd_scene load_steps=7 format=3 uid="uid://dw1r10khruxfi"]
 
+[ext_resource type="Shader" path="res://Objects/particle_bomb.gdshader" id="1_3vjfc"]
 [ext_resource type="Script" path="res://Objects/particle_bomb.gd" id="1_7ba1w"]
 [ext_resource type="Texture2D" uid="uid://c0xbl5ebagwst" path="res://Art Assets/explosion.png" id="1_76wxd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ph53"]
+shader = ExtResource("1_3vjfc")
+shader_parameter/brightness = 1.0
 
 [sub_resource type="Curve" id="Curve_j2ylr"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.693182, 0.954717), -1.26792, -1.26792, 0, 0, Vector2(0.981061, 0.0339622), 0.0, 0.0, 0, 0]
@@ -11,16 +16,10 @@ point_count = 3
 offsets = PackedFloat32Array(0.60177, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="Environment" id="Environment_enswd"]
-resource_local_to_scene = true
-background_mode = 3
-glow_enabled = true
-glow_intensity = 2.26
-glow_blend_mode = 0
-
 [node name="ParticleBomb" type="CPUParticles2D"]
-modulate = Color(2, 0.651, 0.024, 1)
+modulate = Color(60.937, 0.82, 1, 1)
 texture_filter = 1
+material = SubResource("ShaderMaterial_4ph53")
 scale = Vector2(1.3, 1.3)
 emitting = false
 amount = 15
@@ -38,9 +37,6 @@ scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_j2ylr")
 color_initial_ramp = SubResource("Gradient_hbw4m")
 script = ExtResource("1_7ba1w")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_enswd")
 
 [node name="ParticleBombTimer" type="Timer" parent="."]
 one_shot = true
