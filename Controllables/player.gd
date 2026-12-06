@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 var BulletScene = preload("res://Objects/bullet.tscn")
 var GhostScene = preload("res://Objects/ghost.tscn")
+var PauseScean = preload("res://Objects/pause_menu.tscn")
+var PauseMenu
 
 @onready var camera_2d = $Camera2D
 @onready var RootNode = $".."
@@ -25,7 +27,7 @@ var score : int
 
 #For game changes that dosent require movement
 func _process(delta):
-	#Die()  # checks if health is low and declares game over
+	Die()  # checks if health is low and declares game over
 	pass
 
 # for movements and physics
@@ -98,7 +100,10 @@ func _on_area_2d_body_entered(body):
 
 func Die():
 	if health == 0:
-		get_tree().paused = true
+		PauseMenu = PauseScean.instantiate()
+		get_tree().root.add_child(PauseMenu)
+		PauseMenu.get_node("PanelContainer/Control/FinalScoreLabel").text = " SCORE\n" + str(score)
+		PauseMenu.pause()
 		print("game over")
 
 func _on_area_2d_area_entered(area):
@@ -108,13 +113,13 @@ func _on_area_2d_area_entered(area):
 		score += 1
 		print(CheckpointSpawner.GeneratedCheckPoints)
 		score_label.text = "Score: " + str(score)
-		area.queue_free()
+		area.collect()
 		
 	if area.is_in_group("HealthPU"):
 		health += 1
 		$"../HealthSpawner".GeneratedHealth -= 1
 		health_label.text = str(health) + "X"
-		area.queue_free()
+		area.collect()
 
 #DashTime
 func _on_dash_t_ime_timeout():

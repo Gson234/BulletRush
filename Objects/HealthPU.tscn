@@ -1,15 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://bhfa6uiijl8cd"]
+[gd_scene format=3 uid="uid://bhfa6uiijl8cd"]
 
+[ext_resource type="Script" uid="uid://dhreeuyva8ey" path="res://Objects/health_pu.gd" id="1_mxmty"]
 [ext_resource type="Texture2D" uid="uid://btiur07p0pifh" path="res://Art Assets/health.png" id="1_ug78l"]
 
-[node name="HealthPU" type="Area2D" groups=["HealthPU"]]
+[node name="HealthPU" type="Area2D" unique_id=788992076 groups=["HealthPU"]]
 texture_filter = 1
 scale = Vector2(0.2, 0.2)
+script = ExtResource("1_mxmty")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=722545010]
 position = Vector2(-1, 1)
 polygon = PackedVector2Array(-55, 28, -8, 57, -2, 57, 46, 29, 46, -29, -3, -59, -7, -59, -55, -29)
 
-[node name="HealthPowerUp" type="Sprite2D" parent="."]
+[node name="HealthPowerUp" type="Sprite2D" parent="." unique_id=1416064101]
 texture = ExtResource("1_ug78l")

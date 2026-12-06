@@ -1,19 +1,19 @@
-[gd_scene load_steps=20 format=3 uid="uid://bxpbaih1266eg"]
+[gd_scene format=3 uid="uid://bxpbaih1266eg"]
 
 [ext_resource type="PackedScene" uid="uid://yscke16ebv4o" path="res://Controllables/player.tscn" id="1_7t0pi"]
-[ext_resource type="Script" path="res://game_scene.gd" id="1_xtyid"]
+[ext_resource type="Script" uid="uid://dchqtjbgeuqac" path="res://game_scene.gd" id="1_xtyid"]
 [ext_resource type="PackedScene" uid="uid://cv8t3ttofx88j" path="res://Controls/s_button.tscn" id="3_swfx4"]
 [ext_resource type="PackedScene" uid="uid://bg8um2nwns3sl" path="res://Controls/dash_button.tscn" id="4_0yght"]
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ks8rp"]
 [ext_resource type="PackedScene" uid="uid://d0etgnq006jbr" path="res://Objects/pause_menu.tscn" id="5_g7bsi"]
 [ext_resource type="Texture2D" uid="uid://b41e28vis26sp" path="res://Art Assets/joyin.png" id="5_rj72q"]
-[ext_resource type="Script" path="res://EnemySpawner.gd" id="7_sq2xq"]
-[ext_resource type="Script" path="res://CameraD.gd" id="7_u0sbx"]
+[ext_resource type="Script" uid="uid://dshgwswwkto0k" path="res://EnemySpawner.gd" id="7_sq2xq"]
+[ext_resource type="Script" uid="uid://bmgoyht77fsun" path="res://CameraD.gd" id="7_u0sbx"]
 [ext_resource type="Texture2D" uid="uid://cfjgesqqkjnl" path="res://Art Assets/UIHealth.png" id="7_x8to4"]
-[ext_resource type="Script" path="res://CheckPointSpawner.gd" id="9_5gvo2"]
+[ext_resource type="Script" uid="uid://bekli8tr736nt" path="res://CheckPointSpawner.gd" id="9_5gvo2"]
 [ext_resource type="PackedScene" uid="uid://de1posspcn52c" path="res://Objects/obstacles_wals.tscn" id="9_10whr"]
-[ext_resource type="Script" path="res://Bomb_spawner.gd" id="11_rowmr"]
-[ext_resource type="Script" path="res://HealthSpawner.gd" id="12_450p4"]
+[ext_resource type="Script" uid="uid://bo2i5aul1ajfq" path="res://Bomb_spawner.gd" id="11_rowmr"]
+[ext_resource type="Script" uid="uid://c0jt724uixnwi" path="res://HealthSpawner.gd" id="12_450p4"]
 [ext_resource type="PackedScene" uid="uid://bjnhadbjomrp" path="res://Objects/walls.tscn" id="13_yndiw"]
 [ext_resource type="Texture2D" uid="uid://bbsnvjihbphmv" path="res://Art Assets/GameSceneBackground.png" id="14_kftt3"]
 [ext_resource type="AudioStream" uid="uid://wjdf7tlq61nf" path="res://Music/80s_song_mastered.mp3" id="17_cwyed"]
@@ -31,12 +31,12 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="GameScene" type="Node"]
+[node name="GameScene" type="Node" unique_id=347036603]
 script = ExtResource("1_xtyid")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1447340802]
 
-[node name="MovementJ" parent="CanvasLayer" instance=ExtResource("4_ks8rp")]
+[node name="MovementJ" parent="CanvasLayer" unique_id=2019238639 instance=ExtResource("4_ks8rp")]
 texture_filter = 1
 anchors_preset = -1
 anchor_right = 0.185
@@ -59,22 +59,22 @@ offset_right = 71.0
 offset_bottom = 57.0
 texture = ExtResource("5_rj72q")
 
-[node name="SButton" parent="CanvasLayer" instance=ExtResource("3_swfx4")]
+[node name="SButton" parent="CanvasLayer" unique_id=41249482 instance=ExtResource("3_swfx4")]
 offset_left = -503.895
 offset_top = -362.93
 offset_right = -274.895
 offset_bottom = -120.932
 
-[node name="DashButton" parent="CanvasLayer" instance=ExtResource("4_0yght")]
+[node name="DashButton" parent="CanvasLayer" unique_id=1973675195 instance=ExtResource("4_0yght")]
 self_modulate = Color(0, 0.835294, 0, 1)
 offset_left = -339.575
 offset_top = -494.504
 offset_right = -290.725
 offset_bottom = -466.589
 
-[node name="PauseMenu" parent="CanvasLayer" instance=ExtResource("5_g7bsi")]
+[node name="PauseMenu" parent="CanvasLayer" unique_id=793690002 instance=ExtResource("5_g7bsi")]
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=862930627]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -92,7 +92,7 @@ text = "Score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="Panel" parent="CanvasLayer"]
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1872307680]
 offset_left = 164.845
 offset_top = 85.7
 offset_right = 370.925
@@ -101,7 +101,7 @@ scale = Vector2(1.3, 1.3)
 theme_override_styles/panel = SubResource("StyleBoxFlat_7i51o")
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel" unique_id=1073494083]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -114,24 +114,23 @@ theme_override_constants/margin_right = 41
 theme_override_constants/margin_bottom = 30
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel/MarginContainer" unique_id=1408449235]
 layout_mode = 2
 
-[node name="HealthLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer"]
+[node name="HealthLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer" unique_id=1740235714]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 70
-text = "5 X
-"
+text = "5X"
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel/MarginContainer/HBoxContainer" unique_id=1100141801]
 custom_minimum_size = Vector2(89.41, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("7_x8to4")
 expand_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=997766829]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -143,212 +142,212 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("14_kftt3")
 
-[node name="GhostTrails" type="Node2D" parent="."]
+[node name="GhostTrails" type="Node2D" parent="." unique_id=2074096764]
 
-[node name="Player" parent="." instance=ExtResource("1_7t0pi")]
+[node name="Player" parent="." unique_id=202536941 instance=ExtResource("1_7t0pi")]
 texture_filter = 1
 position = Vector2(637.035, 368)
 scale = Vector2(0.3, 0.3)
 
-[node name="ShootTimer" type="Timer" parent="Player"]
+[node name="ShootTimer" type="Timer" parent="Player" unique_id=1174054459]
 wait_time = 0.1
 one_shot = true
 
-[node name="Camera2D" type="Camera2D" parent="Player" groups=["camera"]]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1745713608 groups=["camera"]]
 zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 script = ExtResource("7_u0sbx")
 
-[node name="EnemySpawner" type="Node2D" parent="."]
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=57469947]
 script = ExtResource("7_sq2xq")
 
-[node name="Timer" type="Timer" parent="EnemySpawner"]
+[node name="Timer" type="Timer" parent="EnemySpawner" unique_id=1104392676]
 autostart = true
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="Walls" type="Node2D" parent="." unique_id=1543949316]
 
-[node name="left" type="Node2D" parent="Walls"]
+[node name="left" type="Node2D" parent="Walls" unique_id=311647370]
 position = Vector2(0, 180.43)
 rotation = 1.5708
 
-[node name="Obstacles wals5" parent="Walls/left" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals5" parent="Walls/left" unique_id=1524487650 instance=ExtResource("9_10whr")]
 position = Vector2(408.04, 0)
 disable_mode = 1
 
-[node name="Obstacles wals6" parent="Walls/left" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals6" parent="Walls/left" unique_id=1324440912 instance=ExtResource("9_10whr")]
 position = Vector2(182.84, 0)
 disable_mode = 1
 
-[node name="Obstacles wals7" parent="Walls/left" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals7" parent="Walls/left" unique_id=581906568 instance=ExtResource("9_10whr")]
 position = Vector2(-41.49, 0)
 disable_mode = 1
 
-[node name="right" type="Node2D" parent="Walls"]
+[node name="right" type="Node2D" parent="Walls" unique_id=338396071]
 position = Vector2(1280, 177.1)
 rotation = 1.5708
 
-[node name="Obstacles wals5" parent="Walls/right" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals5" parent="Walls/right" unique_id=674023894 instance=ExtResource("9_10whr")]
 position = Vector2(408.04, 0)
 disable_mode = 1
 
-[node name="Obstacles wals6" parent="Walls/right" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals6" parent="Walls/right" unique_id=350914278 instance=ExtResource("9_10whr")]
 position = Vector2(182.84, 0)
 disable_mode = 1
 
-[node name="Obstacles wals7" parent="Walls/right" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals7" parent="Walls/right" unique_id=544209074 instance=ExtResource("9_10whr")]
 position = Vector2(-41.49, 0)
 disable_mode = 1
 
-[node name="down" type="Node2D" parent="Walls"]
+[node name="down" type="Node2D" parent="Walls" unique_id=1008600492]
 position = Vector2(121.78, 725)
 
-[node name="Obstacles wals" parent="Walls/down" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals" parent="Walls/down" unique_id=715069672 instance=ExtResource("9_10whr")]
 position = Vector2(631, 0)
 disable_mode = 1
 
-[node name="Obstacles wals5" parent="Walls/down" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals5" parent="Walls/down" unique_id=366608368 instance=ExtResource("9_10whr")]
 position = Vector2(408.04, 0)
 disable_mode = 1
 
-[node name="Obstacles wals6" parent="Walls/down" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals6" parent="Walls/down" unique_id=589292793 instance=ExtResource("9_10whr")]
 position = Vector2(182.84, 0)
 disable_mode = 1
 
-[node name="Obstacles wals7" parent="Walls/down" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals7" parent="Walls/down" unique_id=1389538851 instance=ExtResource("9_10whr")]
 position = Vector2(-41.49, 0)
 disable_mode = 1
 
-[node name="Obstacles wals2" parent="Walls/down" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals2" parent="Walls/down" unique_id=1806922543 instance=ExtResource("9_10whr")]
 position = Vector2(855.99, 0)
 disable_mode = 1
 
-[node name="Obstacles wals3" parent="Walls/down" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals3" parent="Walls/down" unique_id=1522343006 instance=ExtResource("9_10whr")]
 position = Vector2(1081.4, 0)
 disable_mode = 1
 
-[node name="Up" type="Node2D" parent="Walls"]
+[node name="Up" type="Node2D" parent="Walls" unique_id=1371022653]
 position = Vector2(121.705, 0)
 
-[node name="Obstacles wals" parent="Walls/Up" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals" parent="Walls/Up" unique_id=1384796242 instance=ExtResource("9_10whr")]
 position = Vector2(631, 0)
 disable_mode = 1
 
-[node name="Obstacles wals5" parent="Walls/Up" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals5" parent="Walls/Up" unique_id=829676219 instance=ExtResource("9_10whr")]
 position = Vector2(408.04, 0)
 disable_mode = 1
 
-[node name="Obstacles wals6" parent="Walls/Up" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals6" parent="Walls/Up" unique_id=443047280 instance=ExtResource("9_10whr")]
 position = Vector2(182.84, 0)
 disable_mode = 1
 
-[node name="Obstacles wals7" parent="Walls/Up" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals7" parent="Walls/Up" unique_id=1427177290 instance=ExtResource("9_10whr")]
 position = Vector2(-41.49, 0)
 disable_mode = 1
 
-[node name="Obstacles wals2" parent="Walls/Up" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals2" parent="Walls/Up" unique_id=122243130 instance=ExtResource("9_10whr")]
 position = Vector2(855.99, 0)
 disable_mode = 1
 
-[node name="Obstacles wals3" parent="Walls/Up" instance=ExtResource("9_10whr")]
+[node name="Obstacles wals3" parent="Walls/Up" unique_id=1207310711 instance=ExtResource("9_10whr")]
 position = Vector2(1081.4, 0)
 disable_mode = 1
 
-[node name="Obstacles" type="Node2D" parent="."]
+[node name="Obstacles" type="Node2D" parent="." unique_id=1956509957]
 
-[node name="Walls" parent="Obstacles" instance=ExtResource("13_yndiw")]
+[node name="Walls" parent="Obstacles" unique_id=1728481639 instance=ExtResource("13_yndiw")]
 position = Vector2(301, 170)
 scale = Vector2(0.4, 0.4)
 
-[node name="Walls3" parent="Obstacles" instance=ExtResource("13_yndiw")]
+[node name="Walls3" parent="Obstacles" unique_id=1675928984 instance=ExtResource("13_yndiw")]
 position = Vector2(1000, 170)
 scale = Vector2(0.4, 0.4)
 
-[node name="Walls4" parent="Obstacles" instance=ExtResource("13_yndiw")]
+[node name="Walls4" parent="Obstacles" unique_id=887146191 instance=ExtResource("13_yndiw")]
 position = Vector2(1000, 500)
 scale = Vector2(0.4, 0.4)
 
-[node name="Walls2" parent="Obstacles" instance=ExtResource("13_yndiw")]
+[node name="Walls2" parent="Obstacles" unique_id=2099905614 instance=ExtResource("13_yndiw")]
 position = Vector2(301, 500)
 scale = Vector2(0.4, 0.4)
 
-[node name="CheckPointSpawner" type="Node2D" parent="."]
+[node name="CheckPointSpawner" type="Node2D" parent="." unique_id=808742312]
 script = ExtResource("9_5gvo2")
 
-[node name="CPtimer" type="Timer" parent="CheckPointSpawner"]
+[node name="CPtimer" type="Timer" parent="CheckPointSpawner" unique_id=411418812]
 wait_time = 5.0
 autostart = true
 
-[node name="Checkpoint markers" type="Node2D" parent="CheckPointSpawner"]
+[node name="Checkpoint markers" type="Node2D" parent="CheckPointSpawner" unique_id=2093929921]
 visible = false
 
-[node name="M1" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M1" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=1138516117]
 position = Vector2(134, 168)
 
-[node name="M2" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M2" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=2094425711]
 position = Vector2(144, 584)
 
-[node name="M3" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M3" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=162366219]
 position = Vector2(909, 306)
 
-[node name="M4" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M4" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=163864575]
 position = Vector2(645, 128)
 
-[node name="M5" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M5" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=1971559664]
 position = Vector2(639, 531)
 
-[node name="M6" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M6" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=1058487614]
 position = Vector2(1131, 202)
 
-[node name="M7" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers"]
+[node name="M7" type="Marker2D" parent="CheckPointSpawner/Checkpoint markers" unique_id=1476848781]
 position = Vector2(1125, 591)
 
-[node name="Bomb_spawner" type="Node2D" parent="."]
+[node name="Bomb_spawner" type="Node2D" parent="." unique_id=1157874238]
 script = ExtResource("11_rowmr")
 
-[node name="BombTimer" type="Timer" parent="Bomb_spawner"]
+[node name="BombTimer" type="Timer" parent="Bomb_spawner" unique_id=1768645778]
 wait_time = 10.0
 autostart = true
 
-[node name="HealthSpawner" type="Node2D" parent="."]
+[node name="HealthSpawner" type="Node2D" parent="." unique_id=1090194948]
 script = ExtResource("12_450p4")
 
-[node name="HealthTimer" type="Timer" parent="HealthSpawner"]
+[node name="HealthTimer" type="Timer" parent="HealthSpawner" unique_id=1654410079]
 wait_time = 4.0
 autostart = true
 
-[node name="Health Markers" type="Node2D" parent="HealthSpawner"]
+[node name="Health Markers" type="Node2D" parent="HealthSpawner" unique_id=1236109031]
 
-[node name="M1" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M1" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=22551384]
 position = Vector2(270, 298)
 
-[node name="M2" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M2" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=334609444]
 position = Vector2(117, 450)
 
-[node name="M3" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M3" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=1676045236]
 position = Vector2(721, 453)
 
-[node name="M4" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M4" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=474319428]
 position = Vector2(441, 152)
 
-[node name="M5" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M5" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=1377390980]
 position = Vector2(442, 617)
 
-[node name="M6" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M6" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=873325980]
 position = Vector2(1079, 330)
 
-[node name="M7" type="Marker2D" parent="HealthSpawner/Health Markers"]
+[node name="M7" type="Marker2D" parent="HealthSpawner/Health Markers" unique_id=694800758]
 position = Vector2(1212, 525)
 
-[node name="ParticleHolder" type="Node2D" parent="."]
+[node name="ParticleHolder" type="Node2D" parent="." unique_id=496947057]
 
-[node name="Music" type="Node2D" parent="."]
+[node name="Music" type="Node2D" parent="." unique_id=1216334610]
 
-[node name="mu1" type="AudioStreamPlayer2D" parent="Music"]
+[node name="mu1" type="AudioStreamPlayer2D" parent="Music" unique_id=855032047]
 stream = ExtResource("17_cwyed")
 volume_db = -25.0
 pitch_scale = 1.5
 
-[node name="mu2" type="AudioStreamPlayer2D" parent="Music"]
+[node name="mu2" type="AudioStreamPlayer2D" parent="Music" unique_id=898124616]
 stream = ExtResource("18_sd0hp")
 volume_db = -30.0
 pitch_scale = 1.5

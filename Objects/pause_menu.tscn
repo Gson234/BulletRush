@@ -1,7 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://d0etgnq006jbr"]
+[gd_scene format=3 uid="uid://d0etgnq006jbr"]
 
-[ext_resource type="Script" path="res://PauseMenu.gd" id="1_mb0ry"]
-[ext_resource type="Shader" path="res://shader.gdshader" id="2_oayeq"]
+[ext_resource type="Script" uid="uid://rve7x4lc6414" path="res://PauseMenu.gd" id="1_mb0ry"]
+[ext_resource type="Shader" uid="uid://lb1ohw6eff26" path="res://shader.gdshader" id="2_oayeq"]
 [ext_resource type="Texture2D" uid="uid://cwrmgr3fujd8l" path="res://Art Assets/resume.png" id="3_bhimj"]
 [ext_resource type="Texture2D" uid="uid://moqcx6q2w4nm" path="res://Art Assets/menu2.png" id="3_myy5v"]
 [ext_resource type="Texture2D" uid="uid://c0a7yfvb4j7qk" path="res://Art Assets/restart.png" id="5_5rxoo"]
@@ -64,15 +64,15 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xemls"]
 _data = {
-"RESET": SubResource("Animation_4i3rq"),
-"blur": SubResource("Animation_h5cjs")
+&"RESET": SubResource("Animation_4i3rq"),
+&"blur": SubResource("Animation_h5cjs")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hs7ic"]
 shader = ExtResource("2_oayeq")
 shader_parameter/lod = 0.0
 
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=151824794]
 process_mode = 3
 texture_filter = 1
 layout_mode = 3
@@ -83,12 +83,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mb0ry")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_xemls")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=286673114]
+libraries/ = SubResource("AnimationLibrary_xemls")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=579016658]
 material = SubResource("ShaderMaterial_hs7ic")
 layout_mode = 1
 anchors_preset = 15
@@ -97,7 +95,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=145962561]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -115,23 +113,35 @@ scale = Vector2(4.4, 4.4)
 pivot_offset = Vector2(50, 65.5)
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer"]
+[node name="Control" type="Control" parent="PanelContainer" unique_id=765725578]
+layout_mode = 2
+
+[node name="FinalScoreLabel" type="Label" parent="PanelContainer/Control" unique_id=1153141682]
+layout_mode = 0
+offset_top = 6.155
+offset_right = 95.0
+offset_bottom = 29.155
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=112750786]
 layout_mode = 2
 texture = ExtResource("3_myy5v")
 expand_mode = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1479286339]
+custom_minimum_size = Vector2(3.4, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=554787873]
 layout_mode = 2
 alignment = 1
 
-[node name="Resume" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Resume" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1885118107]
+visible = false
 custom_minimum_size = Vector2(26.875, 26.51)
 layout_mode = 2
 icon = ExtResource("3_bhimj")
@@ -139,7 +149,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Restart" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Restart" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=713026149]
 custom_minimum_size = Vector2(26.875, 26.51)
 layout_mode = 2
 icon = ExtResource("5_5rxoo")
@@ -147,7 +157,7 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Quit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Quit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1485664812]
 custom_minimum_size = Vector2(26.875, 26.51)
 layout_mode = 2
 icon = ExtResource("6_x7qy6")
