@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://yscke16ebv4o"]
+[gd_scene format=3 uid="uid://yscke16ebv4o"]
 
-[ext_resource type="Script" path="res://Controllables/player.gd" id="1_c72k2"]
+[ext_resource type="Script" uid="uid://dwfhqp5gbajvx" path="res://Controllables/player.gd" id="1_c72k2"]
 [ext_resource type="Texture2D" uid="uid://ijpmqlkyilko" path="res://Art Assets/player.png" id="2_ivh58"]
 [ext_resource type="Shader" uid="uid://cy8u16l37f4x0" path="res://Controllables/player.tres" id="2_t5buk"]
 
@@ -43,54 +43,52 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_84ik1"]
 _data = {
-"HitFlash": SubResource("Animation_mecsu"),
-"RESET": SubResource("Animation_flb57")
+&"HitFlash": SubResource("Animation_mecsu"),
+&"RESET": SubResource("Animation_flb57")
 }
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=194366958]
 script = ExtResource("1_c72k2")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=571156649]
 position = Vector2(-10.025, -4.47501)
 scale = Vector2(5.905, 5.905)
 polygon = PackedVector2Array(-7.78578, -9.91109, -7.95512, 11.0881, -7.10838, 11.7655, 11.5199, 1.09653, 11.6892, 0.588486, 11.3505, 0.0804405, -6.43099, -10.0804)
 
-[node name="ShootPos" type="Marker2D" parent="."]
+[node name="ShootPos" type="Marker2D" parent="." unique_id=687865246]
 position = Vector2(92.145, -0.18)
 scale = Vector2(0.49, 0.49)
 
-[node name="Polygon2D" type="Polygon2D" parent="ShootPos"]
+[node name="Polygon2D" type="Polygon2D" parent="ShootPos" unique_id=1259416552]
 visible = false
 position = Vector2(-16.04, -0.18)
 polygon = PackedVector2Array(-19.145, -21, 15.855, 0, -19.145, 18)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1231055789]
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D" unique_id=664218001]
 scale = Vector2(6.92, 6.92)
 polygon = PackedVector2Array(-8.52601, -9.39306, -8.52601, 9.68208, -7.65896, 9.82659, 8.95954, 0.433525, 8.95954, -0.144508, 8.52601, -0.722542, -6.79191, -9.53757, -7.94798, -9.68208)
 
-[node name="DashActiveTime" type="Timer" parent="."]
+[node name="DashActiveTime" type="Timer" parent="." unique_id=1453078816]
 wait_time = 2.5
 one_shot = true
 
-[node name="CanDashTimer" type="Timer" parent="."]
+[node name="CanDashTimer" type="Timer" parent="." unique_id=190604375]
 wait_time = 6.0
 one_shot = true
 
-[node name="GhostTimer" type="Timer" parent="."]
+[node name="GhostTimer" type="Timer" parent="." unique_id=1871182971]
 wait_time = 0.15
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=936708836]
 texture_filter = 1
 material = SubResource("ShaderMaterial_dx7cn")
 texture = ExtResource("2_ivh58")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_84ik1")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1707607143]
+libraries/ = SubResource("AnimationLibrary_84ik1")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
