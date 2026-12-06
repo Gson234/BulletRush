@@ -4,14 +4,12 @@ func _ready():
 	$AnimationPlayer.play("RESET")
 
 func _input(event):
-	if event is InputEventKey:
-		if event.keycode == KEY_ESCAPE or event.keycode == KEY_BACK and  get_tree().paused == false:
-			pause()
-		elif event.keycode == KEY_ESCAPE or event.keycode == KEY_BACK and  get_tree().paused == true:
+	if event.is_action_pressed("escape"):
+		if get_tree().paused:
 			resume()
+		else:
+			pause()
 
-func _process(delta):
-	Esc()
 
 func resume():
 	get_tree().paused = false
@@ -29,7 +27,19 @@ func _on_resume_pressed():
 	resume()
 
 func _on_restart_pressed():
-	get_tree().reload_current_scene()
+	var scene_tree = get_tree()
+
+	scene_tree.paused = false
+	scene_tree.root.remove_child(self)
+	queue_free()
+
+	scene_tree.reload_current_scene()
 
 func _on_quit_pressed():
-	get_tree().quit()
+	var scene_tree = get_tree()
+
+	scene_tree.paused = false
+	scene_tree.root.remove_child(self)
+	queue_free()
+
+	scene_tree.change_scene_to_file("res://Objects/main_menu.tscn")

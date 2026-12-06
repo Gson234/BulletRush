@@ -4,6 +4,7 @@ var BulletScene = preload("res://Objects/bullet.tscn")
 var GhostScene = preload("res://Objects/ghost.tscn")
 var PauseScean = preload("res://Objects/pause_menu.tscn")
 var PauseMenu
+var game_over_started = false
 
 @onready var camera_2d = $Camera2D
 @onready var RootNode = $".."
@@ -99,10 +100,12 @@ func _on_area_2d_body_entered(body):
 		body.queue_free()
 
 func Die():
-	if health == 0:
+	if health <= 0 and not game_over_started:
+		game_over_started = true
 		PauseMenu = PauseScean.instantiate()
+		PauseMenu.process_mode = Node.PROCESS_MODE_ALWAYS
 		get_tree().root.add_child(PauseMenu)
-		PauseMenu.get_node("PanelContainer/Control/FinalScoreLabel").text = " SCORE\n" + str(score)
+		PauseMenu.get_node("PanelContainer/Control/FinalScoreLabel").text = "SCORE\n" + str(score)
 		PauseMenu.pause()
 		print("game over")
 
